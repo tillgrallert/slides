@@ -9,8 +9,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
-    <link rel="stylesheet" href="https://unpkg.com/reveal.js@^4//dist/reset.css">
-    <link rel="stylesheet" href="https://unpkg.com/reveal.js@^4//dist/reveal.css">
+    <link rel="stylesheet" href="https://unpkg.com/reveal.js@^5/dist/reset.css">
+    <link rel="stylesheet" href="https://unpkg.com/reveal.js@^5/dist/reveal.css">
     <style>
       .reveal .sourceCode {  /* see #7635 */
         overflow: visible;
@@ -31,8 +31,9 @@
       }
       .display.math{display: block; text-align: center; margin: 0.5rem auto;}
       /* CSS for syntax highlighting */
+      html { -webkit-text-size-adjust: 100%; }
       pre > code.sourceCode { white-space: pre; position: relative; }
-      pre > code.sourceCode > span { line-height: 1.25; }
+      pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
       pre > code.sourceCode > span:empty { height: 1.2em; }
       .sourceCode { overflow: visible; }
       code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -43,7 +44,7 @@
       }
       @media print {
       pre > code.sourceCode { white-space: pre-wrap; }
-      pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+      pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
       }
       pre.numberSource code
         { counter-reset: source-line 0; }
@@ -94,8 +95,28 @@
       code span.va { color: #19177c; } /* Variable */
       code span.vs { color: #4070a0; } /* VerbatimString */
       code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
-    </style>
-        <link rel="stylesheet" href="https://unpkg.com/reveal.js@^4//dist/theme/none.css" id="theme">
+      /* CSS for citations */
+      div.csl-bib-body { }
+      div.csl-entry {
+        clear: both;
+        margin-bottom: 0em;
+      }
+      .hanging-indent div.csl-entry {
+        margin-left:2em;
+        text-indent:-2em;
+      }
+      div.csl-left-margin {
+        min-width:2em;
+        float:left;
+      }
+      div.csl-right-inline {
+        margin-left:2em;
+        padding-left:1em;
+      }
+      div.csl-indent {
+        margin-left: 2em;
+      }    </style>
+        <link rel="stylesheet" href="https://unpkg.com/reveal.js@^5/dist/theme/none.css" id="theme">
                     <style type="text/css">
                     /* slidy.css
 
@@ -159,8 +180,8 @@
                         direction: rtl;
                         text-align: right !important;
                         font-family: AmiriWeb, Helvetica, Arial, sans-serif;
-                        /*keep in mind that relative sizes (%, em) 
-                        accumulate for nested elements and must thus be avoided. 
+                        /*keep in mind that relative sizes (%, em)
+                        accumulate for nested elements and must thus be avoided.
                         At the moment almost everything is tailored to 18px */
                         /*    font-size: 18px;*/
                     }
@@ -1485,10 +1506,9 @@
   <body onload="setCurrentDate()">
         <!-- HU Berlin header -->
     <header>
-      <a href="https://hu-berlin.de"><img class="c_right c_logo" src="https://furesh.github.io/slides/assets/images/hu_siegel_rgb.png"></a>
-              <a href="https://tillgrallert.github.io/slides/dh/network-analysis/index.html"><img class="c_left c_logo c_qr" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&qzone=3&color=113868&data=https://tillgrallert.github.io/slides/dh/network-analysis/index.html"></a>
-        <a href="https://4memory.de"><img class="c_right c_logo" src="https://4memory.de/files/2023/08/Logo_for_memory_CMYK.jpg"></a>
-          </header>
+        <a href="https://hu-berlin.de"><img class="c_right c_logo" src="https://furesh.github.io/slides/assets/images/hu_siegel_rgb.png"></a>
+                  <a href="https://tillgrallert.github.io/slides/dh/network-analysis/index.html"><img class="c_left c_logo c_qr" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://tillgrallert.github.io/slides/dh/network-analysis/index.html"></a>
+            </header>
     <div class="reveal">
       <div class="slides">
 
@@ -1509,7 +1529,7 @@ zu Berlin</p>
                   </div>
       </div>
         </section>
-                
+
         <section>
         <section
         id="der-netzwerkbegriff-und-arabische-zeitschriftenforschung---historische-netzwerkanalyse-als-zugang-zu-einer-systematischen-periodikaforschung"
@@ -1526,11 +1546,11 @@ zu Berlin</p>
         <figure id="fig:network-mentioned-periodicals-1">
         <img
         data-src="../../assets/sihafa/networks/network_n_periodical-e_referenced-layout_fr-label_Latn.png"
-        alt="Netzwerk der in al-Ḥaqāʾiq, al-Ḥasnāʾ, Lughat al-ʿArab, al-Muqtabas und al-Zuhūr erwähnten Periodika." />
-        <figcaption>Figure 1: Netzwerk der in <em>al-Ḥaqāʾiq</em>,
-        <em>al-Ḥasnāʾ</em>, <em>Lughat al-ʿArab</em>,
-        <em>al-Muqtabas</em> und <em>al-Zuhūr</em> erwähnten
-        Periodika.</figcaption>
+        alt="Figure 1: Netzwerk der in al-Ḥaqāʾiq, al-Ḥasnāʾ, Lughat al-ʿArab, al-Muqtabas und al-Zuhūr erwähnten Periodika." />
+        <figcaption aria-hidden="true">Figure 1: Netzwerk der in
+        <em>al-Ḥaqāʾiq</em>, <em>al-Ḥasnāʾ</em>, <em>Lughat
+        al-ʿArab</em>, <em>al-Muqtabas</em> und <em>al-Zuhūr</em>
+        erwähnten Periodika.</figcaption>
         </figure>
         </div><div class="column">
         <ol type="1">
@@ -1622,8 +1642,9 @@ zu Berlin</p>
         <figure id="fig:network-muqtabas-1-12_1">
         <img
         data-src="../../assets/OpenArabicPE/networks/al-muqtabas-v_1-i_12-n_periodicals-e_ref.png"
-        alt="Gerichtetes Netzwerk aller in al-Muqtabas 1(12), 1907 erwähnter Periodika. Größe und Farbe der Knoten: weighted degree." />
-        <figcaption>Figure 2: Gerichtetes Netzwerk aller in <a
+        alt="Figure 2: Gerichtetes Netzwerk aller in al-Muqtabas 1(12), 1907 erwähnter Periodika. Größe und Farbe der Knoten: weighted degree." />
+        <figcaption aria-hidden="true">Figure 2: Gerichtetes Netzwerk
+        aller in <a
         href="https://OpenArabicPE.github.io/journal_al-muqtabas/tei/oclc_4770057679-i_12.TEIP5.xml"><em>al-Muqtabas</em>
         1(12), 1907</a> erwähnter Periodika. Größe und Farbe der Knoten:
         <em>weighted degree</em>.</figcaption>
@@ -1676,8 +1697,9 @@ zu Berlin</p>
         <figure id="fig:network-muqtabas-1-12_2">
         <img
         data-src="../../assets/OpenArabicPE/networks/al-muqtabas-v_1-i_12-n_periodicals-e_lang.png"
-        alt="Ungerichtetes Netzwerk aller in al-Muqtabas 1(12), 1907 erwähnter Periodika. Kanten und Farbe der Knoten: Sprache. Größe der Knoten: weighted degree." />
-        <figcaption>Figure 3: Ungerichtetes Netzwerk aller in <a
+        alt="Figure 3: Ungerichtetes Netzwerk aller in al-Muqtabas 1(12), 1907 erwähnter Periodika. Kanten und Farbe der Knoten: Sprache. Größe der Knoten: weighted degree." />
+        <figcaption aria-hidden="true">Figure 3: Ungerichtetes Netzwerk
+        aller in <a
         href="https://OpenArabicPE.github.io/journal_al-muqtabas/tei/oclc_4770057679-i_12.TEIP5.xml"><em>al-Muqtabas</em>
         1(12), 1907</a> erwähnter Periodika. Kanten und Farbe der
         Knoten: Sprache. Größe der Knoten: <em>weighted
@@ -1697,8 +1719,9 @@ zu Berlin</p>
         <figure id="fig:network-muqtabas-1-12_3">
         <img
         data-src="../../assets/OpenArabicPE/networks/al-muqtabas-v_1-i_12-n_periodicals-e_ref-lang-loc.png"
-        alt="Gerichtetes Netzwerk aller in al-Muqtabas 1(12), 1907 erwähnter Periodika. Knoten: Größe = betweenness centrality; Farbe = weighted degree. Kanten: blau = erwähnt; pink = gleiche Sprache; grau = gleicher Publikationsort." />
-        <figcaption>Figure 4: Gerichtetes Netzwerk aller in <a
+        alt="Figure 4: Gerichtetes Netzwerk aller in al-Muqtabas 1(12), 1907 erwähnter Periodika. Knoten: Größe = betweenness centrality; Farbe = weighted degree. Kanten: blau = erwähnt; pink = gleiche Sprache; grau = gleicher Publikationsort." />
+        <figcaption aria-hidden="true">Figure 4: Gerichtetes Netzwerk
+        aller in <a
         href="https://OpenArabicPE.github.io/journal_al-muqtabas/tei/oclc_4770057679-i_12.TEIP5.xml"><em>al-Muqtabas</em>
         1(12), 1907</a> erwähnter Periodika. Knoten: Größe = betweenness
         centrality; Farbe = weighted degree. Kanten: blau = erwähnt;
@@ -1715,10 +1738,10 @@ zu Berlin</p>
         <figure id="fig:network-editors">
         <img
         data-src="../../assets/sihafa/networks/network_n_person-e_co-editing-layout_fr-label_Latn.png"
-        alt="Netzwerk der Herausgerber_innen sämtlicher arabischer Periodika, 1800–1929. Größe der Knoten: betweenness centrality" />
-        <figcaption>Figure 5: Netzwerk der Herausgerber_innen sämtlicher
-        arabischer Periodika, 1800–1929. Größe der Knoten: betweenness
-        centrality</figcaption>
+        alt="Figure 5: Netzwerk der Herausgerber_innen sämtlicher arabischer Periodika, 1800–1929. Größe der Knoten: betweenness centrality" />
+        <figcaption aria-hidden="true">Figure 5: Netzwerk der
+        Herausgerber_innen sämtlicher arabischer Periodika, 1800–1929.
+        Größe der Knoten: betweenness centrality</figcaption>
         </figure>
         </div><div class="column-30">
         <ul>
@@ -1777,9 +1800,9 @@ zu Berlin</p>
         <figure id="fig:map-jaraid">
         <img
         data-src="../../assets/jaraid/map-periodicals_World_1855-1929_temp-dist-status-y_5.gif"
-        alt="Neu gegründete arabisch-sprachige Periodika, 1799–1929" />
-        <figcaption>Figure 6: Neu gegründete arabisch-sprachige
-        Periodika, 1799–1929</figcaption>
+        alt="Figure 6: Neu gegründete arabisch-sprachige Periodika, 1799–1929" />
+        <figcaption aria-hidden="true">Figure 6: Neu gegründete
+        arabisch-sprachige Periodika, 1799–1929</figcaption>
         </figure>
         </section>
         <section id="arabische-periodika-2" class="slide level2">
@@ -1789,9 +1812,9 @@ zu Berlin</p>
         <figure id="fig:al-quds">
         <img
         data-src="../../assets/OpenArabicPE/front-pages/al-quds-v_5-i_331_annotated.jpg"
-        alt="Titelseite von al-Quds #331, 10 Januar 1913" />
-        <figcaption>Figure 7: Titelseite von <em>al-Quds</em> #331, 10
-        Januar 1913</figcaption>
+        alt="Figure 7: Titelseite von al-Quds #331, 10 Januar 1913" />
+        <figcaption aria-hidden="true">Figure 7: Titelseite von
+        <em>al-Quds</em> #331, 10 Januar 1913</figcaption>
         </figure>
         </div><div class="column">
         <ul>
@@ -1811,6 +1834,243 @@ zu Berlin</p>
         <!-- ![Titelseiten von *al-Ḥaqāʾiq*, *al-Ḥasnāʾ*, *al-Iqbāl*, *al-Maḥabba*, *al-Ahrām*, *al-Muqtaṭaf* und *al-ʿAṣr al-Jadīd*](../../assets/OpenArabicPE/front-pages_strip.png){#fig:front-pages .c_height-30} -->
         </section></section>
         <section>
+        <section id="fallstudie-co-authorship-netzwerke"
+        class="title-slide slide level1">
+        <h1>Fallstudie <br/>Co-authorship Netzwerke</h1>
+
+        </section>
+        <section id="personen-netzwerke" class="slide level2">
+        <h2>Personen-Netzwerke</h2>
+        <ul>
+        <li>Frage:
+        <ul>
+        <li>wer sind die wichtigsten* Autor_innen in der globalen
+        <em>Ideosphäre</em> der arabischen Presse?</li>
+        </ul></li>
+        <li>Wie
+        <ul>
+        <li>Autor_innen, die in der gleichen Ausgabe eines Periodikums
+        publizieren, werden als verbunden konzeptionalisiert</li>
+        </ul></li>
+        <li>Zweck:
+        <ul>
+        <li>Erweiterung unseres Wissens über Periodika</li>
+        <li>Überprüfung bestehender Trends in der Forschung und Öffnung
+        neuer Schwerpunkte</li>
+        <li>Überprüfung der Signifikanz des eigenen Korpus</li>
+        </ul></li>
+        <li>Benötigte Daten:
+        <ul>
+        <li>Modellierte <strong>Metadaten</strong> auf der
+        Artikelebene</li>
+        <li><strong>Normdatensätze</strong> zur Disambiguierung und
+        Anreicherung</li>
+        </ul></li>
+        </ul>
+        </section>
+        <section id="vorhandene-daten" class="slide level2">
+        <h2>Vorhandene Daten</h2>
+        <div class="columns">
+        <div class="column">
+        <h3 id="normdatensätze">Normdatensätze</h3>
+        <ul>
+        <li><a href="https://projectjaraid.github.io">Project
+        Jarāʾid</a> (mit Adam Mestyan): bibliographische Metadaten für
+        3300+ arabische Periodika (<a
+        href="http://www.loc.gov/standards/mods/">MODS</a>, <a
+        href="https://en.wikipedia.org/wiki/Resource_Description_Framework">RDF</a>,
+        <a href="http://www.bibtex.org/Format/">BibTeX</a>). Seit 2024
+        ist alles auf Wikidata publiziert <span class="citation"
+        data-cites="Grallert2024jaraidData Grallert2025JaraidWikidata Grallert2026Propaedeutik">(Grallert
+        <span>„Project <span>Jarāʾid</span>“</span> 2024, <span>„Adding
+        <span>Every Arabic Periodical</span>“</span> 2025,
+        <span>„Wikidata als offenes, multilinguales Findmittel für das
+        kulturelle Erbe des Globalen Südens“</span> 2026)</span></li>
+        </ul>
+        </div><div class="column">
+        <h3 id="metdaten">Metdaten</h3>
+        <ul>
+        <li><a href="https://openarabicpe.github.io">Open Arabic
+        Periodical Editions</a>: Modellierter Volltext (TEI XML),
+        Metadaten (TEI XML)</li>
+        <li><a href="https://sharekh.archive.org"><em>arshīf
+        al-shārikh</em></a>: Metadaten für 300k+ Artikel aus mehr als
+        300 Periodika, 1870s bis 2023. Datensatz: <span class="citation"
+        data-cites="Grallert2026DataSakhrit">Grallert
+        (<span>„Bibliographic Metadata for Cultural and Literary
+        <span>Arabic</span> Magazines (1870-2023) Based on ارشيف
+        الشارخ“</span> 2026)</span></li>
+        </ul>
+        </div>
+        </div>
+        </section>
+        <section id="vorhandene-daten-1" class="slide level2">
+        <h2>Vorhandene Daten</h2>
+        <h3 id="arshīf-al-shārikh"><em>arshīf al-shārikh</em></h3>
+        <pre class="csv"><code>&quot;journal.id&quot;,&quot;id.wd&quot;,&quot;journal.title&quot;,&quot;type&quot;,&quot;colour&quot;,&quot;onset&quot;,&quot;onset.collection&quot;,&quot;terminus&quot;,&quot;terminus.collection&quot;,&quot;editor&quot;,&quot;place&quot;,&quot;place.id.wd&quot;,&quot;issues&quot;,&quot;articles&quot;,&quot;authors&quot;,&quot;articles.na&quot;,&quot;articles.na.1&quot;
+&quot;j143&quot;,&quot;Q126337131&quot;,&quot;آداب الرافدين&quot;,&quot;journal&quot;,&quot;#5B8F17&quot;,1971,&quot;1971-03-01&quot;,NA,&quot;1993-11-01&quot;,&quot;محمود صالح إسماعيل&quot;,&quot;العراق&quot;,&quot;Q796&quot;,25,373,172,3,0.00804289544235925
+&quot;j158&quot;,&quot;Q141431779&quot;,&quot;آفاق&quot;,&quot;journal&quot;,&quot;#BA652D&quot;,1963,&quot;1963-10-01&quot;,&quot;2014&quot;,&quot;2014-01-01&quot;,&quot;محمد الأشعري&quot;,&quot;المغرب&quot;,&quot;Q1028&quot;,36,1235,595,61,0.04939271255060729</code></pre>
+        <pre class="csv"><code>issue.id,issue.no,journal.id,date.publication.iso,articles,pages.min
+i14513,2,j143,1971-03-01,9,189</code></pre>
+        <pre class="csv"><code>article.id,article.title,author.id,page.from,issue.id
+a324667,الرعب الذي أحدثه الغزو المغولي,p34190,5,i14513
+a324668,اكتشاف مدينة تربيصو الأشورية,p29612,15,i14513
+a324669,نشأة المسرحية العربية,p37377,51,i14513
+a324670,التغيير الاقتصادي والمالي في خلافة عمر بن عبد العزيز,p37130,77,i14513
+a324671,لمحات في حياة الطبقة الفلاحية في العراق الوسيط,p18734,119,i14513
+a324672,مظاهر الرومانسية في شعر محمود درويش,p23333,133,i14513
+a324673,السلاح النووي وأثرها في الشرق الأوسط,p42164,145,i14513
+a324674,توطن صناعة تكرير البترول في العراق,p46140,171,i14513
+a324675,أعلام الصوفية في خراسان في القرنين الثاني والثالث الهجري,p53740,193,i14513</code></pre>
+        <pre class="csv"><code>&quot;author.id&quot;,&quot;id.wd&quot;,&quot;person.id&quot;,&quot;author.name&quot;,&quot;colour&quot;,&quot;type&quot;,&quot;journals&quot;,&quot;issues&quot;,&quot;articles&quot;,&quot;onset&quot;,&quot;terminus&quot;
+&quot;p34190&quot;,NA,&quot;8209&quot;,&quot;عبد المنعم رشاد&quot;,NA,&quot;person&quot;,2,3,4,&quot;1971-03-01&quot;,&quot;2000-04-01&quot;
+&quot;p29612&quot;,NA,&quot;7159&quot;,&quot;عامر سليمان&quot;,NA,&quot;person&quot;,3,9,9,&quot;1971-03-01&quot;,&quot;2004-03-01&quot;
+&quot;p37377&quot;,NA,&quot;8909&quot;,&quot;عمر الطالب&quot;,NA,&quot;person&quot;,10,26,26,&quot;1971-03-01&quot;,&quot;1989-02-01&quot;
+&quot;p37130&quot;,NA,&quot;1053&quot;,&quot;عماد الدين خليل&quot;,NA,&quot;person&quot;,8,37,37,&quot;1971-03-01&quot;,&quot;1999-07-01&quot;</code></pre>
+        <!-- ```xml
+        <biblStruct subtype="journal" type="periodical">
+            <monogr>
+               <title level="j">آداب الرافدين</title>
+               <idno type="jid">143</idno>
+               <idno type="wiki">Q126337131</idno>
+               <editor> <persName>محمود صالح إسماعيل</persName> </editor>
+               <textLang mainLang="ar"/>
+               <imprint>
+                  <date type="onset" when="1971">1971</date>
+                  <pubPlace> <placeName ref="wd:Q796" resp="#xslt">العراق</placeName> </pubPlace>
+               </imprint>
+            </monogr>
+            <note type="holdings"> <list>
+               <item> <label> <orgName ref="wd:Q106389280">Archive Sharekh</orgName> </label> <listBibl>
+                  <bibl type="holdings"> <idno subtype="self" type="URI">https://archive.alsharekh.org/magazineYears/143</idno> </bibl>
+                  </listBibl> </item>
+               </list> </note>
+         </biblStruct>
+        ``` -->
+        </section>
+        <section id="projektion-des-multimodalen-netzwerkes"
+        class="slide level2">
+        <h2>Projektion des multimodalen Netzwerkes</h2>
+        <p>Die Beziehungen zwischen Autor_innen, Periodikatiteln und
+        Ausgaben müssen auf ein Netzwerk von Beziehungen zwischen
+        Personen projeziert werden.</p>
+        <div class="columns">
+        <div class="column">
+        <h3 id="knoten">Knoten</h3>
+        <table>
+        <thead>
+        <tr>
+        <th>id</th>
+        <th>label</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+        <td>p34190</td>
+        <td>عبد المنعم رشاد</td>
+        </tr>
+        <tr>
+        <td>p29612</td>
+        <td>عامر سليمان</td>
+        </tr>
+        <tr>
+        <td>p37377</td>
+        <td>عمر الطالب</td>
+        </tr>
+        <tr>
+        <td>p37130</td>
+        <td>عماد الدين خليل</td>
+        </tr>
+        </tbody>
+        </table>
+        </div><div class="column">
+        <h3 id="kanten">Kanten</h3>
+        <table>
+        <thead>
+        <tr>
+        <th>from</th>
+        <th>to</th>
+        <th>issue.id</th>
+        <th>weight</th>
+        <th>date</th>
+        <th>journal.wd.id</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+        <td>p34190</td>
+        <td>p29612</td>
+        <td>i14513</td>
+        <td>1</td>
+        <td>1971-03-01</td>
+        <td>Q126337131</td>
+        </tr>
+        <tr>
+        <td>p34190</td>
+        <td>p37377</td>
+        <td>i14513</td>
+        <td>1</td>
+        <td>1971-03-01</td>
+        <td>Q126337131</td>
+        </tr>
+        <tr>
+        <td>p34190</td>
+        <td>p37130</td>
+        <td>i14513</td>
+        <td>1</td>
+        <td>1971-03-01</td>
+        <td>Q126337131</td>
+        </tr>
+        <tr>
+        <td>p29612</td>
+        <td>p34190</td>
+        <td>i14513</td>
+        <td>1</td>
+        <td>1971-03-01</td>
+        <td>Q126337131</td>
+        </tr>
+        <tr>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+        </tr>
+        </tbody>
+        </table>
+        </div>
+        </div>
+        </section>
+        <section id="personen-netzwerke-1" class="slide level2">
+        <h2>Personen-Netzwerke</h2>
+        <div class="columns">
+        <div class="column">
+        <p><img
+        data-src="/Users/Shared/BachUni/BachBibliothek/GitHub/slides/assets/sihafa/networks/network-source_sakhrit-period_1895-1899-n_person-e_issues-n-size_between-e-colour_label-layout_fr-label_ar.png"
+        id="fig:network-sakhrit-1895-1899" /></p>
+        </div><div class="column">
+        <p><img
+        data-src="/Users/Shared/BachUni/BachBibliothek/GitHub/slides/assets/sihafa/networks/network-source_sakhrit-period_1900-1904-n_person-e_issues-n-size_between-e-colour_label-layout_fr-label_ar.png"
+        id="fig:network-sakhrit-1900-1904" /></p>
+        </div>
+        </div>
+        </section>
+        <section id="personen-netzwerke-2" class="slide level2">
+        <h2>Personen-Netzwerke</h2>
+        <div class="columns">
+        <div class="column">
+        <p><img
+        data-src="/Users/Shared/BachUni/BachBibliothek/GitHub/slides/assets/sihafa/networks/network-source_sakhrit-period_1905-1909-n_person-e_issues-n-size_between-e-colour_label-layout_fr-label_ar.png"
+        id="fig:network-sakhrit-1905-1909" /></p>
+        </div><div class="column">
+        <p><img
+        data-src="/Users/Shared/BachUni/BachBibliothek/GitHub/slides/assets/sihafa/networks/network-source_sakhrit-period_1910-1914-n_person-e_issues-n-size_between-e-colour_label-layout_fr-label_ar.png"
+        id="fig:network-sakhrit-1910-1914" /></p>
+        </div>
+        </div>
+        </section></section>
+        <section>
         <section id="fallstudie-netzwerk-der-erwähnten-periodika"
         class="title-slide slide level1">
         <h1>Fallstudie <br/>Netzwerk der erwähnten Periodika</h1>
@@ -1819,8 +2079,12 @@ zu Berlin</p>
         <section id="periodika-netzwerke" class="slide level2">
         <h2>Periodika-Netzwerke</h2>
         <ul>
-        <li>Frage: welche Periodika werden besonders viel
-        rezepiert?</li>
+        <li>Frage:
+        <ul>
+        <li>was sind die wichtisten* Periodika in der globalen
+        <em>Ideosphäre</em> der arabischen Presse?</li>
+        <li>welche Periodika werden besonders viel rezepiert?</li>
+        </ul></li>
         <li>Wie: wir zählen sämtliche Erwähnungen von Periodika in allen
         Periodika (wirklich)</li>
         <li>Zweck:
@@ -1844,7 +2108,7 @@ zu Berlin</p>
         </ul>
         </aside>
         </section>
-        <section id="vorhandene-daten" class="slide level2">
+        <section id="vorhandene-daten-2" class="slide level2">
         <h2>Vorhandene Daten?</h2>
         <p><em>Survival</em> und <em>collection biases</em> führen zu
         <em>digitisation bias</em></p>
@@ -1852,59 +2116,59 @@ zu Berlin</p>
         <div class="column">
         <table>
         <thead>
-        <tr class="header">
+        <tr>
         <th>Periodika</th>
         <th>–1918</th>
         <th>–1929</th>
         </tr>
         </thead>
         <tbody>
-        <tr class="odd">
+        <tr>
         <td>published</td>
         <td>2054</td>
         <td>3550</td>
         </tr>
-        <tr class="even">
+        <tr>
         <td>known holdings</td>
         <td>540</td>
         <td>775</td>
         </tr>
-        <tr class="odd">
+        <tr>
         <td>% of total</td>
         <td>26.29</td>
         <td>21.83</td>
         </tr>
-        <tr class="even">
+        <tr>
         <td>————————</td>
         <td>——–</td>
         <td>——–</td>
         </tr>
-        <tr class="odd">
+        <tr>
         <td>digitized</td>
         <td>156</td>
         <td>233</td>
         </tr>
-        <tr class="even">
+        <tr>
         <td>% of total</td>
         <td>7.59</td>
         <td>6.56</td>
         </tr>
-        <tr class="odd">
+        <tr>
         <td>————————</td>
         <td>——–</td>
         <td>——–</td>
         </tr>
-        <tr class="even">
+        <tr>
         <td>multiple digitizations</td>
         <td>51</td>
         <td>66</td>
         </tr>
-        <tr class="odd">
+        <tr>
         <td>% of total</td>
         <td>2.48</td>
         <td>1.86</td>
         </tr>
-        <tr class="even">
+        <tr>
         <td>% of digitized</td>
         <td>32.69</td>
         <td>28.33</td>
@@ -1915,18 +2179,20 @@ zu Berlin</p>
         <figure id="fig:holding-stats">
         <img
         data-src="/Users/Shared/BachUni/BachBibliothek/GitHub/slides/assets/jaraid/map-data-set-periodicals_1789-1929-scatterpie-mena-label_en.png"
-        alt="Publikationsorte arabischer Periodika bis 1929. Größe der Kreise: Anzahl der Titel. Farbe zeigt den Sammlungsstatus an: unbekannter Verbleib (rot), bekannte Sammlungen (grün und blau), digitalisiert (blau)." />
-        <figcaption>Figure 8: Publikationsorte arabischer Periodika bis
-        1929. Größe der Kreise: Anzahl der Titel. Farbe zeigt den
-        Sammlungsstatus an: unbekannter Verbleib (rot), bekannte
-        Sammlungen (grün und blau), digitalisiert (blau).</figcaption>
+        alt="Figure 8: Publikationsorte arabischer Periodika bis 1929. Größe der Kreise: Anzahl der Titel. Farbe zeigt den Sammlungsstatus an: unbekannter Verbleib (rot), bekannte Sammlungen (grün und blau), digitalisiert (blau)." />
+        <figcaption aria-hidden="true">Figure 8: Publikationsorte
+        arabischer Periodika bis 1929. Größe der Kreise: Anzahl der
+        Titel. Farbe zeigt den Sammlungsstatus an: unbekannter Verbleib
+        (rot), bekannte Sammlungen (grün und blau), digitalisiert
+        (blau).</figcaption>
         </figure>
         <figure id="fig:holding-map">
         <img
         data-src="/Users/Shared/BachUni/BachBibliothek/GitHub/slides/assets/jaraid/map-data-set-periodical-holdings-global-north-na_mapped.png"
-        alt="In Katalogen dokumentierte Sammlungen arabischer Periodika bis 1929" />
-        <figcaption>Figure 9: In Katalogen dokumentierte Sammlungen
-        arabischer Periodika bis 1929</figcaption>
+        alt="Figure 9: In Katalogen dokumentierte Sammlungen arabischer Periodika bis 1929" />
+        <figcaption aria-hidden="true">Figure 9: In Katalogen
+        dokumentierte Sammlungen arabischer Periodika bis
+        1929</figcaption>
         </figure>
         </div>
         </div>
@@ -1949,13 +2215,12 @@ zu Berlin</p>
         </ul>
         </aside>
         </section>
-        <section id="vorhandene-daten-1" class="slide level2">
+        <section id="vorhandene-daten-3" class="slide level2">
         <h2>Vorhandene Daten!</h2>
         <ul>
         <li><a href="https://openarabicpe.github.io">Open Arabic
-        Periodical Editions</a>: Modellierter Volltext (<a
-        href="http://www.tei-c.org">TEI XML</a>), Normdaten (<a
-        href="http://www.tei-c.org">TEI XML</a>)</li>
+        Periodical Editions</a>: Modellierter Volltext (TEI/XML),
+        Normdaten (TEI/XML)</li>
         <li><a href="https://projectjaraid.github.io">Project
         Jarāʾid</a> (mit Adam Mestyan): bibliographische Metadaten für
         3300+ Periodika (<a
@@ -1981,7 +2246,7 @@ zu Berlin</p>
         <col style="width: 13%" />
         </colgroup>
         <thead>
-        <tr class="header">
+        <tr>
         <th>Periodical</th>
         <th>Place</th>
         <th>Dates<a href="#/fn1" class="footnote-ref" id="fnref1"
@@ -1996,7 +2261,7 @@ zu Berlin</p>
         </tr>
         </thead>
         <tbody>
-        <tr class="odd">
+        <tr>
         <td><a
         href="https://github.com/OpenArabicPE/journal_al-haqaiq">al-Ḥaqāʾiq</a></td>
         <td>Damascus</td>
@@ -2010,7 +2275,7 @@ zu Berlin</p>
         <td><a
         href="https://doi.org/10.5281/zenodo.1232016">10.5281/zenodo.1232016</a></td>
         </tr>
-        <tr class="even">
+        <tr>
         <td><a
         href="https://www.github.com/openarabicpe/journal_al-hasna">al-Ḥasnāʾ</a></td>
         <td>Beirut</td>
@@ -2023,7 +2288,7 @@ zu Berlin</p>
         <td style="text-align: right;"></td>
         <td></td>
         </tr>
-        <tr class="odd">
+        <tr>
         <td><a
         href="https://github.com/OpenArabicPE/journal_al-muqtabas">al-Muqtabas</a></td>
         <td>Cairo, Damascus</td>
@@ -2037,7 +2302,7 @@ zu Berlin</p>
         <td><a
         href="https://doi.org/10.5281/zenodo.597319">10.5281/zenodo.597319</a></td>
         </tr>
-        <tr class="even">
+        <tr>
         <td><a
         href="https://github.com/OpenArabicPE/journal_al-ustadh">al-Ustādh</a></td>
         <td>Cairo</td>
@@ -2051,7 +2316,7 @@ zu Berlin</p>
         <td><a
         href="https://doi.org/10.5281/zenodo.3581028">10.5281/zenodo.3581028</a></td>
         </tr>
-        <tr class="odd">
+        <tr>
         <td><a
         href="https://www.github.com/openarabicpe/journal_al-zuhur">al-Zuhūr</a></td>
         <td>Cairo</td>
@@ -2065,7 +2330,7 @@ zu Berlin</p>
         <td><a
         href="https://doi.org/10.5281/zenodo.3580606">10.5281/zenodo.3580606</a></td>
         </tr>
-        <tr class="even">
+        <tr>
         <td><a
         href="https://github.com/OpenArabicPE/journal_lughat-al-arab">Lughat
         al-ʿArab</a></td>
@@ -2080,7 +2345,7 @@ zu Berlin</p>
         <td><a
         href="https://doi.org/10.5281/zenodo.3514384">10.5281/zenodo.3514384</a></td>
         </tr>
-        <tr class="odd">
+        <tr>
         <td><strong>total</strong></td>
         <td></td>
         <td></td>
@@ -2096,7 +2361,7 @@ zu Berlin</p>
         </table>
         </div>
         </section>
-        <section id="vorhandene-daten-2" class="slide level2">
+        <section id="vorhandene-daten-4" class="slide level2">
         <h2>Vorhandene Daten</h2>
         <div class="columns">
         <div class="column">
@@ -2105,34 +2370,38 @@ zu Berlin</p>
         href="https://OpenArabicPE.github.io/journal_al-muqtabas/tei/oclc_4770057679-i_12.TEIP5.xml#div_15.d1e2443">“al-Shaykh
         Ibrāhīm al-Yāzijī”, <em>al-Muqtabas</em> 1(12),
         Jan. 1907</a></p>
-        <div class="sourceCode" id="cb1"><pre
-        class="sourceCode xml"><code class="sourceCode xml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">p</span><span class="ot"> xml:lang=</span><span class="st">&quot;ar&quot;</span>&gt;هبط مصر في شتاء &lt;<span class="kw">date</span><span class="ot"> when=</span><span class="st">&quot;1897&quot;</span>&gt;سنة &lt;<span class="kw">num</span><span class="ot"> value=</span><span class="st">&quot;1897&quot;</span>&gt;١٨٩٧&lt;/<span class="kw">num</span>&gt;&lt;/<span class="kw">date</span>&gt; لإنشاء مجلة علمية وطبع معجم عربي كان عني بتأليفه منذ سنين ولكن خانته الأقدار فرأى ما كان يسمعه عن نهضة مصر العلمية مبالغاً فيه وأن &lt;<span class="kw">pb</span><span class="ot"> ed=</span><span class="st">&quot;shamela&quot;</span><span class="ot"> n=</span><span class="st">&quot;n12-p50&quot;</span>/&gt; سوق العلم والأدب كاسدة لا لإقبال عليها فأصدر أولاً &lt;<span class="kw">bibl</span><span class="ot"> subtype=</span><span class="st">&quot;journal&quot;</span><span class="ot"> type=</span><span class="st">&quot;periodical&quot;</span>&gt;مجلة &lt;<span class="kw">title</span><span class="ot"> level=</span><span class="st">&quot;j&quot;</span><span class="ot"> ref=</span><span class="st">&quot;oape:bibl:11 oclc:792754974&quot;</span>&gt;البيان&lt;/<span class="kw">title</span>&gt;&lt;/<span class="kw">bibl</span>&gt; سنة بمعاونة &lt;<span class="kw">persName</span><span class="ot"> ref=</span><span class="st">&quot;oape:pers:2817&quot;</span>&gt;الدكتور زلزل&lt;/<span class="kw">persName</span>&gt; ثم أصدر وحده &lt;<span class="kw">bibl</span><span class="ot"> subtype=</span><span class="st">&quot;journal&quot;</span><span class="ot"> type=</span><span class="st">&quot;periodical&quot;</span>&gt;مجلة &lt;<span class="kw">title</span><span class="ot"> level=</span><span class="st">&quot;j&quot;</span><span class="ot"> ref=</span><span class="st">&quot;oape:bibl:27 oclc:1034555409&quot;</span>&gt;الضياء&lt;/<span class="kw">title</span>&gt;&lt;/<span class="kw">bibl</span>&gt; فدامت مطردة الصدور إلى صيف هذه السنة وقد شحنها من عرائس أفكاره وتحقيقاته اللغوية وأماليه الأدبية ما لو كتب بغير هذا اللسان لأعجب به أهله وكبروا مثل مقالات اللغة والعصر ولغة الجرائد وأغلاط العرب وأغلاط المولدين وطبع في العهد الأخير كتاب نجعة الرائد في اللغة ولم يوفق إلى طبع معجمه لأسباب أهمها قلة النصير والظهير.&lt;/<span class="kw">p</span>&gt;</span></code></pre></div>
+        <div class="sourceCode" id="cb5"><pre
+        class="sourceCode xml"><code class="sourceCode xml"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">p</span><span class="ot"> xml:lang=</span><span class="st">&quot;ar&quot;</span>&gt;هبط مصر في شتاء &lt;<span class="kw">date</span><span class="ot"> when=</span><span class="st">&quot;1897&quot;</span>&gt;سنة &lt;<span class="kw">num</span><span class="ot"> value=</span><span class="st">&quot;1897&quot;</span>&gt;١٨٩٧&lt;/<span class="kw">num</span>&gt;&lt;/<span class="kw">date</span>&gt; لإنشاء مجلة علمية وطبع معجم عربي كان عني بتأليفه منذ سنين ولكن خانته الأقدار فرأى ما كان يسمعه عن نهضة مصر العلمية مبالغاً فيه وأن &lt;<span class="kw">pb</span><span class="ot"> ed=</span><span class="st">&quot;shamela&quot;</span><span class="ot"> n=</span><span class="st">&quot;n12-p50&quot;</span>/&gt; سوق العلم والأدب كاسدة لا لإقبال عليها فأصدر أولاً &lt;<span class="kw">bibl</span><span class="ot"> subtype=</span><span class="st">&quot;journal&quot;</span><span class="ot"> type=</span><span class="st">&quot;periodical&quot;</span>&gt;مجلة &lt;<span class="kw">title</span><span class="ot"> level=</span><span class="st">&quot;j&quot;</span><span class="ot"> ref=</span><span class="st">&quot;wd:Q21605653&quot;</span>&gt;البيان&lt;/<span class="kw">title</span>&gt;&lt;/<span class="kw">bibl</span>&gt; سنة بمعاونة &lt;<span class="kw">persName</span><span class="ot"> ref=</span><span class="st">&quot;wd:Q125160749&quot;</span>&gt;الدكتور زلزل&lt;/<span class="kw">persName</span>&gt; ثم أصدر وحده &lt;<span class="kw">bibl</span><span class="ot"> subtype=</span><span class="st">&quot;journal&quot;</span><span class="ot"> type=</span><span class="st">&quot;periodical&quot;</span>&gt;مجلة &lt;<span class="kw">title</span><span class="ot"> level=</span><span class="st">&quot;j&quot;</span><span class="ot"> ref=</span><span class="st">&quot;wd:Q17521078&quot;</span>&gt;الضياء&lt;/<span class="kw">title</span>&gt;&lt;/<span class="kw">bibl</span>&gt; فدامت مطردة الصدور إلى صيف هذه السنة وقد شحنها من عرائس أفكاره وتحقيقاته اللغوية وأماليه الأدبية ما لو كتب بغير هذا اللسان لأعجب به أهله وكبروا مثل مقالات اللغة والعصر ولغة الجرائد وأغلاط العرب وأغلاط المولدين وطبع في العهد الأخير كتاب نجعة الرائد في اللغة ولم يوفق إلى طبع معجمه لأسباب أهمها قلة النصير والظهير.&lt;/<span class="kw">p</span>&gt;</span></code></pre></div>
         </div><div class="column">
         <h3 id="normdaten">Normdaten</h3>
-        <p>Für die erwähnte Zeitschrift <em>al-Bayān</em>
-        (oclc:792754974)</p>
-        <div class="sourceCode" id="cb2"><pre
-        class="sourceCode xml"><code class="sourceCode xml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">biblStruct</span><span class="ot"> oape:frequency=</span><span class="st">&quot;monthly&quot;</span><span class="ot"> subtype=</span><span class="st">&quot;journal&quot;</span><span class="ot"> type=</span><span class="st">&quot;periodical&quot;</span>&gt;</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>   &lt;<span class="kw">monogr</span>&gt;</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">title</span><span class="ot"> level=</span><span class="st">&quot;j&quot;</span><span class="ot"> xml:lang=</span><span class="st">&quot;ar&quot;</span>&gt;البيان&lt;/<span class="kw">title</span>&gt;</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">title</span><span class="ot"> level=</span><span class="st">&quot;j&quot;</span><span class="ot"> type=</span><span class="st">&quot;sub&quot;</span><span class="ot"> xml:lang=</span><span class="st">&quot;ar&quot;</span>&gt;مجلة علمية أدبية طبية صناعية&lt;/<span class="kw">title</span>&gt;</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">idno</span><span class="ot"> type=</span><span class="st">&quot;oape&quot;</span>&gt;11&lt;/<span class="kw">idno</span>&gt;</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">idno</span><span class="ot"> type=</span><span class="st">&quot;OCLC&quot;</span>&gt;792754974&lt;/<span class="kw">idno</span>&gt;</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">editor</span>&gt; </span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>            &lt;<span class="kw">persName</span><span class="ot"> ref=</span><span class="st">&quot;oape:pers:2808 viaf:64154472&quot;</span><span class="ot"> xml:lang=</span><span class="st">&quot;ar&quot;</span>&gt;&lt;<span class="kw">forename</span>&gt;ابراهيم&lt;/<span class="kw">forename</span>&gt; &lt;<span class="kw">surname</span>&gt;&lt;<span class="kw">addName</span><span class="ot"> type=</span><span class="st">&quot;nisbah&quot;</span>&gt;اليازجي&lt;/<span class="kw">addName</span>&gt;&lt;/<span class="kw">surname</span>&gt;&lt;/<span class="kw">persName</span>&gt; &lt;/<span class="kw">editor</span>&gt;</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">editor</span>&gt;</span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>            &lt;<span class="kw">persName</span><span class="ot"> ref=</span><span class="st">&quot;oape:pers:2817 viaf:57953733&quot;</span><span class="ot"> xml:lang=</span><span class="st">&quot;ar&quot;</span>&gt; &lt;<span class="kw">forename</span>&gt;بشارة&lt;/<span class="kw">forename</span>&gt; &lt;<span class="kw">surname</span>&gt;زلزل&lt;/<span class="kw">surname</span>&gt;&lt;/<span class="kw">persName</span>&gt; &lt;/<span class="kw">editor</span>&gt;</span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">textLang</span><span class="ot"> mainLang=</span><span class="st">&quot;ar&quot;</span>/&gt;</span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">imprint</span>&gt;</span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>            &lt;<span class="kw">date</span><span class="ot"> from=</span><span class="st">&quot;1897-03-01&quot;</span><span class="ot"> to=</span><span class="st">&quot;1898&quot;</span>/&gt;</span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>            &lt;<span class="kw">pubPlace</span>&gt;&lt;<span class="kw">placeName</span><span class="ot"> ref=</span><span class="st">&quot;oape:place:226 geon:360630&quot;</span><span class="ot"> xml:lang=</span><span class="st">&quot;ar&quot;</span>&gt;القاهرة&lt;/<span class="kw">placeName</span>&gt;&lt;/<span class="kw">pubPlace</span>&gt;</span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>        &lt;/<span class="kw">imprint</span>&gt;</span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>   &lt;/<span class="kw">monogr</span>&gt;</span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">biblStruct</span>&gt;</span></code></pre></div>
+        <p>Für die erwähnte Zeitschrift <em>al-Bayān</em> (<a
+        href="http://www.wikidata.org/entity/Q21605653">wd:Q21605653</a>,
+        auch als RDF über Wikidata)</p>
+        <div class="sourceCode" id="cb6"><pre
+        class="sourceCode xml"><code class="sourceCode xml"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">biblStruct</span><span class="ot"> oape:frequency=</span><span class="st">&quot;monthly&quot;</span><span class="ot"> subtype=</span><span class="st">&quot;journal&quot;</span><span class="ot"> type=</span><span class="st">&quot;periodical&quot;</span>&gt;</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>   &lt;<span class="kw">monogr</span>&gt;</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">title</span><span class="ot"> level=</span><span class="st">&quot;j&quot;</span><span class="ot"> xml:lang=</span><span class="st">&quot;ar&quot;</span>&gt;البيان&lt;/<span class="kw">title</span>&gt;</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">title</span><span class="ot"> level=</span><span class="st">&quot;j&quot;</span><span class="ot"> type=</span><span class="st">&quot;sub&quot;</span><span class="ot"> xml:lang=</span><span class="st">&quot;ar&quot;</span>&gt;مجلة علمية أدبية طبية صناعية&lt;/<span class="kw">title</span>&gt;</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">idno</span><span class="ot"> type=</span><span class="st">&quot;oape&quot;</span>&gt;11&lt;/<span class="kw">idno</span>&gt;</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">idno</span><span class="ot"> type=</span><span class="st">&quot;wd&quot;</span>&gt;Q21605653&lt;/<span class="kw">idno</span>&gt;</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">editor</span>&gt; </span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>            &lt;<span class="kw">persName</span><span class="ot"> ref=</span><span class="st">&quot;wd:Q1399375&quot;</span><span class="ot"> xml:lang=</span><span class="st">&quot;ar&quot;</span>&gt;&lt;<span class="kw">forename</span>&gt;ابراهيم&lt;/<span class="kw">forename</span>&gt; &lt;<span class="kw">surname</span>&gt;&lt;<span class="kw">addName</span><span class="ot"> type=</span><span class="st">&quot;nisbah&quot;</span>&gt;اليازجي&lt;/<span class="kw">addName</span>&gt;&lt;/<span class="kw">surname</span>&gt;&lt;/<span class="kw">persName</span>&gt; &lt;/<span class="kw">editor</span>&gt;</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">editor</span>&gt;</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>            &lt;<span class="kw">persName</span><span class="ot"> ref=</span><span class="st">&quot;wd:Q125160749&quot;</span><span class="ot"> xml:lang=</span><span class="st">&quot;ar&quot;</span>&gt; &lt;<span class="kw">forename</span>&gt;بشارة&lt;/<span class="kw">forename</span>&gt; &lt;<span class="kw">surname</span>&gt;زلزل&lt;/<span class="kw">surname</span>&gt;&lt;/<span class="kw">persName</span>&gt; &lt;/<span class="kw">editor</span>&gt;</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">textLang</span><span class="ot"> mainLang=</span><span class="st">&quot;ar&quot;</span>/&gt;</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">imprint</span>&gt;</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>            &lt;<span class="kw">date</span><span class="ot"> from=</span><span class="st">&quot;1897-03-01&quot;</span><span class="ot"> to=</span><span class="st">&quot;1898&quot;</span>/&gt;</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>            &lt;<span class="kw">pubPlace</span>&gt;&lt;<span class="kw">placeName</span><span class="ot"> ref=</span><span class="st">&quot;wd:Q85&quot;</span><span class="ot"> xml:lang=</span><span class="st">&quot;ar&quot;</span>&gt;القاهرة&lt;/<span class="kw">placeName</span>&gt;&lt;/<span class="kw">pubPlace</span>&gt;</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>        &lt;/<span class="kw">imprint</span>&gt;</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>   &lt;/<span class="kw">monogr</span>&gt;</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">biblStruct</span>&gt;</span></code></pre></div>
         </div>
         </div>
+        <aside class="notes">
+        <p>Ich habe alles seit 2024 auf Wikidata publiziert</p>
+        </aside>
         </section>
-        <section id="vorhandene-daten-3" class="slide level2">
+        <section id="vorhandene-daten-5" class="slide level2">
         <h2>Vorhandene Daten</h2>
         <p>Übersetzung von ausgezeichnetem Volltext und Normdaten in
         Netzwerkdaten</p>
@@ -2141,7 +2410,7 @@ zu Berlin</p>
         <h3 id="knoten-tabelle">Knoten-Tabelle</h3>
         <table>
         <thead>
-        <tr class="header">
+        <tr>
         <th>id</th>
         <th>name</th>
         <th>name.transliterated</th>
@@ -2149,19 +2418,19 @@ zu Berlin</p>
         </tr>
         </thead>
         <tbody>
-        <tr class="odd">
+        <tr>
         <td>9</td>
         <td>المقتبس</td>
         <td>al-Muqtabas</td>
         <td>periodical</td>
         </tr>
-        <tr class="even">
+        <tr>
         <td>11</td>
         <td>البيان</td>
         <td>al-Bayān</td>
         <td>periodical</td>
         </tr>
-        <tr class="odd">
+        <tr>
         <td>27</td>
         <td>الضياء</td>
         <td>al-Ḍiyāʾ</td>
@@ -2173,7 +2442,7 @@ zu Berlin</p>
         <h3 id="kanten-tabelle">Kanten-Tabelle</h3>
         <table>
         <thead>
-        <tr class="header">
+        <tr>
         <th>source</th>
         <th>target</th>
         <th>date</th>
@@ -2182,14 +2451,14 @@ zu Berlin</p>
         </tr>
         </thead>
         <tbody>
-        <tr class="odd">
+        <tr>
         <td>9</td>
         <td>11</td>
         <td>1907-01-16</td>
         <td>Cairo</td>
         <td>directed</td>
         </tr>
-        <tr class="even">
+        <tr>
         <td>9</td>
         <td>27</td>
         <td>1907-01-16</td>
@@ -2208,12 +2477,13 @@ zu Berlin</p>
         <figure id="fig:network-mentioned-periodicals-2">
         <img
         data-src="../../assets/sihafa/networks/network_n_periodical-e_referenced-layout_fr-label_Latn.png"
-        alt="Netzwerk der in al-Ḥaqāʾiq, al-Ḥasnāʾ, Lughat al-ʿArab, al-Muqtabas und al-Zuhūr erwähnten Periodika. Größe und Farbe der Knoten: in-degree. Kanten: gewichtet nach Anzahl der Ausgaben." />
-        <figcaption>Figure 10: Netzwerk der in <em>al-Ḥaqāʾiq</em>,
-        <em>al-Ḥasnāʾ</em>, <em>Lughat al-ʿArab</em>,
-        <em>al-Muqtabas</em> und <em>al-Zuhūr</em> erwähnten Periodika.
-        Größe und Farbe der Knoten: <em>in-degree</em>. Kanten:
-        gewichtet nach Anzahl der Ausgaben.</figcaption>
+        alt="Figure 10: Netzwerk der in al-Ḥaqāʾiq, al-Ḥasnāʾ, Lughat al-ʿArab, al-Muqtabas und al-Zuhūr erwähnten Periodika. Größe und Farbe der Knoten: in-degree. Kanten: gewichtet nach Anzahl der Ausgaben." />
+        <figcaption aria-hidden="true">Figure 10: Netzwerk der in
+        <em>al-Ḥaqāʾiq</em>, <em>al-Ḥasnāʾ</em>, <em>Lughat
+        al-ʿArab</em>, <em>al-Muqtabas</em> und <em>al-Zuhūr</em>
+        erwähnten Periodika. Größe und Farbe der Knoten:
+        <em>in-degree</em>. Kanten: gewichtet nach Anzahl der
+        Ausgaben.</figcaption>
         </figure>
         </div><div class="narrow">
         <ol type="1">
@@ -2266,12 +2536,13 @@ zu Berlin</p>
         <figure id="fig:network-mentioned-periodicals-core">
         <img
         data-src="../../assets/sihafa/networks/network_n_periodical-e_referenced-core-layout_fr-label_Latn.png"
-        alt="Kernnetzwerk der in al-Ḥaqāʾiq, al-Ḥasnāʾ, Lughat al-ʿArab, al-Muqtabas und al-Zuhūr erwähnten Periodika. Größe und Farbe der Knoten: in-degree. Kanten: gewichtet nach Anzahl der Ausgaben." />
-        <figcaption>Figure 11: Kernnetzwerk der in <em>al-Ḥaqāʾiq</em>,
-        <em>al-Ḥasnāʾ</em>, <em>Lughat al-ʿArab</em>,
-        <em>al-Muqtabas</em> und <em>al-Zuhūr</em> erwähnten Periodika.
-        Größe und Farbe der Knoten: <em>in-degree</em>. Kanten:
-        gewichtet nach Anzahl der Ausgaben.</figcaption>
+        alt="Figure 11: Kernnetzwerk der in al-Ḥaqāʾiq, al-Ḥasnāʾ, Lughat al-ʿArab, al-Muqtabas und al-Zuhūr erwähnten Periodika. Größe und Farbe der Knoten: in-degree. Kanten: gewichtet nach Anzahl der Ausgaben." />
+        <figcaption aria-hidden="true">Figure 11: Kernnetzwerk der in
+        <em>al-Ḥaqāʾiq</em>, <em>al-Ḥasnāʾ</em>, <em>Lughat
+        al-ʿArab</em>, <em>al-Muqtabas</em> und <em>al-Zuhūr</em>
+        erwähnten Periodika. Größe und Farbe der Knoten:
+        <em>in-degree</em>. Kanten: gewichtet nach Anzahl der
+        Ausgaben.</figcaption>
         </figure>
         </div><div class="narrow">
         <ol type="1">
@@ -2316,7 +2587,7 @@ zu Berlin</p>
         <col style="width: 19%" />
         </colgroup>
         <thead>
-        <tr class="header">
+        <tr>
         <th>title.Latn</th>
         <th>in-degree</th>
         <th>in-degree (weighted by issue)</th>
@@ -2325,203 +2596,203 @@ zu Berlin</p>
         </tr>
         </thead>
         <tbody>
-        <tr class="odd">
+        <tr>
         <td>al-Muqtabas</td>
         <td>4</td>
         <td>67</td>
         <td>ar</td>
         <td>Cairo, Damascus</td>
         </tr>
-        <tr class="even">
+        <tr>
         <td>al-Mufīd</td>
         <td>4</td>
         <td>12</td>
         <td>ar</td>
         <td>Beirut</td>
         </tr>
-        <tr class="odd">
+        <tr>
         <td>al-Āthār</td>
         <td>4</td>
         <td>5</td>
         <td>ar</td>
         <td>Zahle</td>
         </tr>
-        <tr class="even">
+        <tr>
         <td>al-Ḍiyāʾ</td>
         <td>4</td>
         <td>13</td>
         <td>ar</td>
         <td>Cairo</td>
         </tr>
-        <tr class="odd">
+        <tr>
         <td>al-Manār</td>
         <td>4</td>
         <td>19</td>
         <td>ar</td>
         <td>Cairo</td>
         </tr>
-        <tr class="even">
+        <tr>
         <td>al-Hilāl</td>
         <td>4</td>
         <td>25</td>
         <td>ar</td>
         <td>Cairo</td>
         </tr>
-        <tr class="odd">
+        <tr>
         <td>Ḥadīqat al-Akhbār</td>
         <td>4</td>
         <td>7</td>
         <td>ar</td>
         <td>Beirut</td>
         </tr>
-        <tr class="even">
+        <tr>
         <td>al-Muqtaṭaf</td>
         <td>4</td>
         <td>17</td>
         <td>ar</td>
         <td>Beirut, Cairo</td>
         </tr>
-        <tr class="odd">
+        <tr>
         <td>al-Zuhūr</td>
         <td>3</td>
         <td>28</td>
         <td>ar</td>
         <td>Cairo</td>
         </tr>
-        <tr class="even">
+        <tr>
         <td>Lughat al-ʿArab</td>
         <td>3</td>
         <td>32</td>
         <td>ar</td>
         <td>Baghdad</td>
         </tr>
-        <tr class="odd">
+        <tr>
         <td>al-Ḥasnāʾ</td>
         <td>3</td>
         <td>11</td>
         <td>ar</td>
         <td>Beirut</td>
         </tr>
-        <tr class="even">
+        <tr>
         <td>Sūriyya</td>
         <td>3</td>
         <td>3</td>
         <td>ar</td>
         <td>NA</td>
         </tr>
-        <tr class="odd">
+        <tr>
         <td>al-Waṭan</td>
         <td>3</td>
         <td>6</td>
         <td>NA</td>
         <td>NA</td>
         </tr>
-        <tr class="even">
+        <tr>
         <td>al-Naṣīr</td>
         <td>3</td>
         <td>4</td>
         <td>NA</td>
         <td>NA</td>
         </tr>
-        <tr class="odd">
+        <tr>
         <td>al-Ḥuqūq</td>
         <td>3</td>
         <td>4</td>
         <td>ar</td>
         <td>Mount Lebanon</td>
         </tr>
-        <tr class="even">
+        <tr>
         <td>al-ʿAṣr al-Jadīd</td>
         <td>3</td>
         <td>4</td>
         <td>ar</td>
         <td>Damascus</td>
         </tr>
-        <tr class="odd">
+        <tr>
         <td>al-Kulliyya</td>
         <td>3</td>
         <td>3</td>
         <td>ar</td>
         <td>Beirut</td>
         </tr>
-        <tr class="even">
+        <tr>
         <td>al-Waṭan</td>
         <td>3</td>
         <td>4</td>
         <td>ar</td>
         <td>Beirut</td>
         </tr>
-        <tr class="odd">
+        <tr>
         <td>Lisān al-ʿArab</td>
         <td>3</td>
         <td>3</td>
         <td>ar</td>
         <td>NA</td>
         </tr>
-        <tr class="even">
+        <tr>
         <td>al-Ikhāʾ</td>
         <td>3</td>
         <td>3</td>
         <td>ar</td>
         <td>Hama</td>
         </tr>
-        <tr class="odd">
+        <tr>
         <td>al-ʿIrfān</td>
         <td>3</td>
         <td>11</td>
         <td>ar</td>
         <td>Sidon</td>
         </tr>
-        <tr class="even">
+        <tr>
         <td>al-Ḥaqīqa</td>
         <td>3</td>
         <td>4</td>
         <td>ar</td>
         <td>Beirut</td>
         </tr>
-        <tr class="odd">
+        <tr>
         <td>al-Ṭabīb</td>
         <td>3</td>
         <td>4</td>
         <td>ar</td>
         <td>NA</td>
         </tr>
-        <tr class="even">
+        <tr>
         <td>al-Insāniyya</td>
         <td>3</td>
         <td>4</td>
         <td>NA</td>
         <td>NA</td>
         </tr>
-        <tr class="odd">
+        <tr>
         <td>Le Temps</td>
         <td>3</td>
         <td>12</td>
         <td>fr</td>
         <td>Paris</td>
         </tr>
-        <tr class="even">
+        <tr>
         <td>al-Ittiḥād al-ʿUthmānī</td>
         <td>3</td>
         <td>5</td>
         <td>ar</td>
         <td>Beirut</td>
         </tr>
-        <tr class="odd">
+        <tr>
         <td>al-Mashriq</td>
         <td>3</td>
         <td>15</td>
         <td>ar</td>
         <td>Beirut</td>
         </tr>
-        <tr class="even">
+        <tr>
         <td>al-Muʾayyad</td>
         <td>3</td>
         <td>19</td>
         <td>NA</td>
         <td>Cairo</td>
         </tr>
-        <tr class="odd">
+        <tr>
         <td>The Times</td>
         <td>3</td>
         <td>8</td>
@@ -2537,29 +2808,29 @@ zu Berlin</p>
         <div class="column">
         <table>
         <thead>
-        <tr class="header">
+        <tr>
         <th>Rang</th>
         <th>Sprache</th>
         <th>Titel</th>
         </tr>
         </thead>
         <tbody>
-        <tr class="odd">
+        <tr>
         <td>1</td>
         <td>ar</td>
         <td>89</td>
         </tr>
-        <tr class="even">
+        <tr>
         <td>2</td>
         <td>fr</td>
         <td>8</td>
         </tr>
-        <tr class="odd">
+        <tr>
         <td>3</td>
         <td>en</td>
         <td>3</td>
         </tr>
-        <tr class="even">
+        <tr>
         <td>4</td>
         <td>ota</td>
         <td>1</td>
@@ -2569,59 +2840,59 @@ zu Berlin</p>
         </div><div class="column">
         <table>
         <thead>
-        <tr class="header">
+        <tr>
         <th>Rang</th>
         <th>Ort</th>
         <th>Titel</th>
         </tr>
         </thead>
         <tbody>
-        <tr class="odd">
+        <tr>
         <td>1</td>
         <td>Beirut</td>
         <td>27</td>
         </tr>
-        <tr class="even">
+        <tr>
         <td>2</td>
         <td>Cairo</td>
         <td>18</td>
         </tr>
-        <tr class="odd">
+        <tr>
         <td>3</td>
         <td>Damascus</td>
         <td>10</td>
         </tr>
-        <tr class="even">
+        <tr>
         <td>4</td>
         <td>Paris</td>
         <td>7</td>
         </tr>
-        <tr class="odd">
+        <tr>
         <td>5</td>
         <td>NA</td>
         <td>5</td>
         </tr>
-        <tr class="even">
+        <tr>
         <td>6</td>
         <td>Alexandria</td>
         <td>4</td>
         </tr>
-        <tr class="odd">
+        <tr>
         <td>7</td>
         <td>Baghdad</td>
         <td>4</td>
         </tr>
-        <tr class="even">
+        <tr>
         <td>8</td>
         <td>Istanbul</td>
         <td>3</td>
         </tr>
-        <tr class="odd">
+        <tr>
         <td>9</td>
         <td>Hama</td>
         <td>2</td>
         </tr>
-        <tr class="even">
+        <tr>
         <td>10</td>
         <td>Homs</td>
         <td>2</td>
@@ -2636,9 +2907,10 @@ zu Berlin</p>
         <figure id="fig:network-periodicals-ref-core-additional-edges">
         <img
         data-src="../../assets/sihafa/networks/network_n_periodical-e_referenced-core-loc-eds-layout_fr-label_Latn.png"
-        alt="Kernnetzwerk mit zusätzlichen Kanten: Publikationsort und Herausgeber_innen" />
-        <figcaption>Figure 12: Kernnetzwerk mit zusätzlichen Kanten:
-        Publikationsort und Herausgeber_innen</figcaption>
+        alt="Figure 12: Kernnetzwerk mit zusätzlichen Kanten: Publikationsort und Herausgeber_innen" />
+        <figcaption aria-hidden="true">Figure 12: Kernnetzwerk mit
+        zusätzlichen Kanten: Publikationsort und
+        Herausgeber_innen</figcaption>
         </figure>
         </section></section>
         <section>
@@ -2652,9 +2924,9 @@ zu Berlin</p>
         <figure id="fig:map-periodicals-muqtabas">
         <img
         data-src="../../assets/OpenArabicPE/maps/map-oclc_4770057679-referenced-periodicals-all-source-na_mapped.png"
-        alt="1462 in al-Muqtabas erwähnte Periodka" />
-        <figcaption>Figure 13: 1462 in <em>al-Muqtabas</em> erwähnte
-        Periodka</figcaption>
+        alt="Figure 13: 1462 in al-Muqtabas erwähnte Periodka" />
+        <figcaption aria-hidden="true">Figure 13: 1462 in
+        <em>al-Muqtabas</em> erwähnte Periodka</figcaption>
         </figure>
         </section>
         <section id="lokale-und-regionale-zeitschriften"
@@ -2665,24 +2937,24 @@ zu Berlin</p>
         <figure id="fig:map-periodicals-ustadh">
         <img
         data-src="../../assets/OpenArabicPE/maps/map-oclc_1036721166-referenced-periodicals-all-source-na_mapped.png"
-        alt="100 in al-Ustādh erwähnte Periodka" />
-        <figcaption>Figure 14: 100 in <em>al-Ustādh</em> erwähnte
-        Periodka</figcaption>
+        alt="Figure 14: 100 in al-Ustādh erwähnte Periodka" />
+        <figcaption aria-hidden="true">Figure 14: 100 in
+        <em>al-Ustādh</em> erwähnte Periodka</figcaption>
         </figure>
         <figure id="fig:map-bylines-lughat">
         <img
         data-src="../../assets/OpenArabicPE/maps/map-oclc_472450345-referenced-periodicals-all-source-na_mapped.png"
-        alt="187 in Lughat al-ʿArab erwähnte Periodka" />
-        <figcaption>Figure 15: 187 in <em>Lughat al-ʿArab</em> erwähnte
-        Periodka</figcaption>
+        alt="Figure 15: 187 in Lughat al-ʿArab erwähnte Periodka" />
+        <figcaption aria-hidden="true">Figure 15: 187 in <em>Lughat
+        al-ʿArab</em> erwähnte Periodka</figcaption>
         </figure>
         </div><div class="column">
         <figure id="fig:map-periodicals-haqaiq">
         <img
         data-src="../../assets/OpenArabicPE/maps/map-oclc_644997575-referenced-periodicals-all-source-na_mapped.png"
-        alt="85 in al-Ḥaqāʾiq erwähnte Periodka" />
-        <figcaption>Figure 16: 85 in <em>al-Ḥaqāʾiq</em> erwähnte
-        Periodka</figcaption>
+        alt="Figure 16: 85 in al-Ḥaqāʾiq erwähnte Periodka" />
+        <figcaption aria-hidden="true">Figure 16: 85 in
+        <em>al-Ḥaqāʾiq</em> erwähnte Periodka</figcaption>
         </figure>
         </div>
         </div>
@@ -2702,11 +2974,11 @@ zu Berlin</p>
         <figure id="fig:network-author">
         <img
         data-src="../../assets/OpenArabicPE/stylometry/stylo_network-articles-w_2500-size_degree-colour_author-2022-09-09.png"
-        alt="ein Spaghettimonster! Bootstrap consensus network. Knoten: Texte; Farbe: Autor_in; Größe: degree. Kanten: Konsens von Eder’s simple delta; Farbe: gleiche Autor_in; Breite: Weight" />
-        <figcaption>Figure 17: ein Spaghettimonster! Bootstrap consensus
-        network. Knoten: Texte; Farbe: Autor_in; Größe: degree. Kanten:
-        Konsens von Eder’s simple delta; Farbe: gleiche Autor_in;
-        Breite: Weight</figcaption>
+        alt="Figure 17: ein Spaghettimonster! Bootstrap consensus network. Knoten: Texte; Farbe: Autor_in; Größe: degree. Kanten: Konsens von Eder’s simple delta; Farbe: gleiche Autor_in; Breite: Weight" />
+        <figcaption aria-hidden="true">Figure 17: ein Spaghettimonster!
+        Bootstrap consensus network. Knoten: Texte; Farbe: Autor_in;
+        Größe: degree. Kanten: Konsens von Eder’s simple delta; Farbe:
+        gleiche Autor_in; Breite: Weight</figcaption>
         </figure>
         <aside class="notes">
         <ul>
@@ -2854,17 +3126,17 @@ document.write('<a h'+'ref'+'="ma'+'ilto'+':'+e+'" clas'+'s="em' + 'ail email">'
         <figure id="fig:map-bylines-haqaiq">
         <img
         data-src="../../assets/OpenArabicPE/maps/map-oclc_644997575-bylines-all-source-na_mapped.png"
-        alt="Orte in Autor_innenzeilen, al-Ḥaqāʾiq" />
-        <figcaption>Figure 18: Orte in Autor_innenzeilen,
-        <em>al-Ḥaqāʾiq</em></figcaption>
+        alt="Figure 18: Orte in Autor_innenzeilen, al-Ḥaqāʾiq" />
+        <figcaption aria-hidden="true">Figure 18: Orte in
+        Autor_innenzeilen, <em>al-Ḥaqāʾiq</em></figcaption>
         </figure>
         </div><div class="column">
         <figure id="fig:map-bylines-hasna">
         <img
         data-src="../../assets/OpenArabicPE/maps/map-oclc_792756327-bylines-all-source-na_mapped.png"
-        alt="Orte in Autor_innenzeilen, al-Ḥasnāʾ" />
-        <figcaption>Figure 19: Orte in Autor_innenzeilen,
-        <em>al-Ḥasnāʾ</em></figcaption>
+        alt="Figure 19: Orte in Autor_innenzeilen, al-Ḥasnāʾ" />
+        <figcaption aria-hidden="true">Figure 19: Orte in
+        Autor_innenzeilen, <em>al-Ḥasnāʾ</em></figcaption>
         </figure>
         </div>
         </div>
@@ -2876,10 +3148,47 @@ document.write('<a h'+'ref'+'="ma'+'ilto'+':'+e+'" clas'+'s="em' + 'ail email">'
         <figure id="fig:map-bylines-muqtabas">
         <img
         data-src="../../assets/OpenArabicPE/maps/map-oclc_4770057679-bylines-all-source-na_mapped.png"
-        alt="Orte in Autor_innenzeilen, al-Muqtabas" />
-        <figcaption>Figure 20: Orte in Autor_innenzeilen,
-        <em>al-Muqtabas</em></figcaption>
+        alt="Figure 20: Orte in Autor_innenzeilen, al-Muqtabas" />
+        <figcaption aria-hidden="true">Figure 20: Orte in
+        Autor_innenzeilen, <em>al-Muqtabas</em></figcaption>
         </figure>
+        <div id="refs" class="references csl-bib-body hanging-indent"
+        data-entry-spacing="0" role="list">
+        <div id="ref-Grallert2024jaraidData" class="csl-entry"
+        role="listitem">
+        Grallert, Till. 2024. <span>„Project <span>Jarāʾid</span>:
+        <span>Snapshot</span> of Bibliographic Metadata from
+        <span>Wikidata</span> for All <span>Arabic</span> Periodicals
+        Published Worldwide before 1930“</span>. Zenodo. <a
+        href="https://doi.org/10.5281/zenodo.14875615">https://doi.org/10.5281/zenodo.14875615</a>.
+        </div>
+        <div id="ref-Grallert2025JaraidWikidata" class="csl-entry"
+        role="listitem">
+        ———. 2025. <span>„Adding <span>Every Arabic Periodical Published
+        Before</span> 1930 to <span>Wikidata</span>: <span>Moving</span>
+        the <span>Scholarly Crowd-Sourcing Project Jarāʾid</span> to the
+        <span>Digital Commons</span>“</span>. <em>Transformations: A
+        DARIAH Journal</em> 1: Workflows (Juli): 1–39. <a
+        href="https://doi.org/10.46298/transformations.14749">https://doi.org/10.46298/transformations.14749</a>.
+        </div>
+        <div id="ref-Grallert2026DataSakhrit" class="csl-entry"
+        role="listitem">
+        ———. 2026. <span>„Bibliographic Metadata for Cultural and
+        Literary <span>Arabic</span> Magazines (1870-2023) Based on
+        ارشيف الشارخ“</span>. <a
+        href="https://doi.org/10.5281/zenodo.24108866">https://doi.org/10.5281/zenodo.24108866</a>.
+        </div>
+        <div id="ref-Grallert2026Propaedeutik" class="csl-entry"
+        role="listitem">
+        ———. 2026. <span>„Wikidata als offenes, multilinguales
+        Findmittel für das kulturelle Erbe des Globalen Südens“</span>.
+        In <em>Historische Propädeutik im Digitalen Zeitalter</em>,
+        herausgegeben von Daniel Burckhardt, Katharina Hering, Simone
+        Lässig, und Ursula Lehmkuhl. Studies in Digital History and
+        Hermeneutics. Berlin: De Gruyter. <a
+        href="https://doi.org/10.1515/9783112237779-024">https://doi.org/10.1515/9783112237779-024</a>.
+        </div>
+        </div>
         </section></section>
         <section id="footnotes"
         class="footnotes footnotes-end-of-document" role="doc-endnotes">
@@ -2893,12 +3202,12 @@ document.write('<a h'+'ref'+'="ma'+'ilto'+':'+e+'" clas'+'s="em' + 'ail email">'
       </div>
     </div>
 
-    <script src="https://unpkg.com/reveal.js@^4//dist/reveal.js"></script>
+    <script src="https://unpkg.com/reveal.js@^5/dist/reveal.js"></script>
 
     <!-- reveal.js plugins -->
-    <script src="https://unpkg.com/reveal.js@^4//plugin/notes/notes.js"></script>
-    <script src="https://unpkg.com/reveal.js@^4//plugin/search/search.js"></script>
-    <script src="https://unpkg.com/reveal.js@^4//plugin/zoom/zoom.js"></script>
+    <script src="https://unpkg.com/reveal.js@^5/plugin/notes/notes.js"></script>
+    <script src="https://unpkg.com/reveal.js@^5/plugin/search/search.js"></script>
+    <script src="https://unpkg.com/reveal.js@^5/plugin/zoom/zoom.js"></script>
     
     <script>
 

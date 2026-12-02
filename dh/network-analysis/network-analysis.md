@@ -11,9 +11,11 @@ event:
 url: https://tillgrallert.github.io/slides/dh/network-analysis/index.html
 ORCID: orcid.org/0000-0002-5739-8094
 lang: de
-bibliography: 
+bibliography:
+    - references.bib 
     - /Users/Shared/BachUni/research-projects/OpenArabicPE/assets/bibliography/openarabicpe.csl.json
     - /Users/Shared/BachUni/applications/applications.csl.json
+    
 slide-level: 2
 license: https://creativecommons.org/licenses/by-sa/4.0/
 ---
@@ -214,10 +216,171 @@ Grafiken sind nicht ausreichend und potenziell irreführend
 
 <!-- ![Titelseiten von *al-Ḥaqāʾiq*, *al-Ḥasnāʾ*, *al-Iqbāl*, *al-Maḥabba*, *al-Ahrām*, *al-Muqtaṭaf* und *al-ʿAṣr al-Jadīd*](../../assets/OpenArabicPE/front-pages_strip.png){#fig:front-pages .c_height-30} -->
 
+# Fallstudie <br/>Co-authorship Netzwerke
+## Personen-Netzwerke
+
+- Frage: 
+    - wer sind die wichtigsten* Autor_innen in der globalen *Ideosphäre* der arabischen Presse?
+- Wie
+    - Autor_innen, die in der gleichen Ausgabe eines Periodikums publizieren, werden als verbunden konzeptionalisiert
+- Zweck:
+    + Erweiterung unseres Wissens über Periodika
+    + Überprüfung bestehender Trends in der Forschung und Öffnung neuer Schwerpunkte
+    + Überprüfung der Signifikanz des eigenen Korpus
+- Benötigte Daten:
+    - Modellierte **Metadaten** auf der Artikelebene 
+    - **Normdatensätze** zur Disambiguierung und Anreicherung
+
+## Vorhandene Daten
+
+::: columns
+:::: column
+
+### Normdatensätze
+
+- [Project Jarāʾid][jaraid_website] (mit Adam Mestyan): bibliographische Metadaten für 3300+ arabische Periodika ([MODS](http://www.loc.gov/standards/mods/), [RDF](https://en.wikipedia.org/wiki/Resource_Description_Framework), [BibTeX](http://www.bibtex.org/Format/)). Seit 2024 ist alles auf Wikidata publiziert [@Grallert2024jaraidData; @Grallert2025JaraidWikidata; @Grallert2026Propaedeutik]
+
+::::
+:::: column
+
+### Metdaten
+
+- [Open Arabic Periodical Editions][openarabicpe_website]: Modellierter Volltext (TEI XML), Metadaten (TEI XML)
+- [*arshīf al-shārikh*](https://sharekh.archive.org): Metadaten für 300k+ Artikel aus mehr als 300 Periodika, 1870s bis 2023. Datensatz: @Grallert2026DataSakhrit
+
+::::
+:::
+
+## Vorhandene Daten
+### *arshīf al-shārikh*
+
+```csv
+"journal.id","id.wd","journal.title","type","colour","onset","onset.collection","terminus","terminus.collection","editor","place","place.id.wd","issues","articles","authors","articles.na","articles.na.1"
+"j143","Q126337131","آداب الرافدين","journal","#5B8F17",1971,"1971-03-01",NA,"1993-11-01","محمود صالح إسماعيل","العراق","Q796",25,373,172,3,0.00804289544235925
+"j158","Q141431779","آفاق","journal","#BA652D",1963,"1963-10-01","2014","2014-01-01","محمد الأشعري","المغرب","Q1028",36,1235,595,61,0.04939271255060729
+```
+
+```csv
+issue.id,issue.no,journal.id,date.publication.iso,articles,pages.min
+i14513,2,j143,1971-03-01,9,189
+```
+
+```csv
+article.id,article.title,author.id,page.from,issue.id
+a324667,الرعب الذي أحدثه الغزو المغولي,p34190,5,i14513
+a324668,اكتشاف مدينة تربيصو الأشورية,p29612,15,i14513
+a324669,نشأة المسرحية العربية,p37377,51,i14513
+a324670,التغيير الاقتصادي والمالي في خلافة عمر بن عبد العزيز,p37130,77,i14513
+a324671,لمحات في حياة الطبقة الفلاحية في العراق الوسيط,p18734,119,i14513
+a324672,مظاهر الرومانسية في شعر محمود درويش,p23333,133,i14513
+a324673,السلاح النووي وأثرها في الشرق الأوسط,p42164,145,i14513
+a324674,توطن صناعة تكرير البترول في العراق,p46140,171,i14513
+a324675,أعلام الصوفية في خراسان في القرنين الثاني والثالث الهجري,p53740,193,i14513
+```
+
+```csv
+"author.id","id.wd","person.id","author.name","colour","type","journals","issues","articles","onset","terminus"
+"p34190",NA,"8209","عبد المنعم رشاد",NA,"person",2,3,4,"1971-03-01","2000-04-01"
+"p29612",NA,"7159","عامر سليمان",NA,"person",3,9,9,"1971-03-01","2004-03-01"
+"p37377",NA,"8909","عمر الطالب",NA,"person",10,26,26,"1971-03-01","1989-02-01"
+"p37130",NA,"1053","عماد الدين خليل",NA,"person",8,37,37,"1971-03-01","1999-07-01"
+```
+
+
+
+<!-- ```xml
+<biblStruct subtype="journal" type="periodical">
+    <monogr>
+       <title level="j">آداب الرافدين</title>
+       <idno type="jid">143</idno>
+       <idno type="wiki">Q126337131</idno>
+       <editor> <persName>محمود صالح إسماعيل</persName> </editor>
+       <textLang mainLang="ar"/>
+       <imprint>
+          <date type="onset" when="1971">1971</date>
+          <pubPlace> <placeName ref="wd:Q796" resp="#xslt">العراق</placeName> </pubPlace>
+       </imprint>
+    </monogr>
+    <note type="holdings"> <list>
+       <item> <label> <orgName ref="wd:Q106389280">Archive Sharekh</orgName> </label> <listBibl>
+          <bibl type="holdings"> <idno subtype="self" type="URI">https://archive.alsharekh.org/magazineYears/143</idno> </bibl>
+          </listBibl> </item>
+       </list> </note>
+ </biblStruct>
+``` -->
+
+## Projektion des multimodalen Netzwerkes
+
+Die Beziehungen zwischen Autor_innen, Periodikatiteln und Ausgaben müssen auf ein Netzwerk von Beziehungen zwischen Personen projeziert werden. 
+
+::: columns
+:::: column
+
+### Knoten
+
+
+|   id   |      label      |
+|--------|-----------------|
+| p34190 | عبد المنعم رشاد |
+| p29612 | عامر سليمان     |
+| p37377 | عمر الطالب      |
+| p37130 | عماد الدين خليل |
+
+::::
+:::: column
+
+### Kanten
+
+|  from  |   to   | issue.id | weight |    date    | journal.wd.id |
+|--------|--------|----------|--------|------------|---------------|
+| p34190 | p29612 | i14513   |      1 | 1971-03-01 | Q126337131    |
+| p34190 | p37377 | i14513   |      1 | 1971-03-01 | Q126337131    |
+| p34190 | p37130 | i14513   |      1 | 1971-03-01 | Q126337131    |
+| p29612 | p34190 | i14513   |      1 | 1971-03-01 | Q126337131    |
+|        |        |          |        |            |               |
+
+
+
+::::
+:::
+
+## Personen-Netzwerke
+
+::: columns
+:::: column
+
+![](/Users/Shared/BachUni/BachBibliothek/GitHub/slides/assets/sihafa/networks/network-source_sakhrit-period_1895-1899-n_person-e_issues-n-size_between-e-colour_label-layout_fr-label_ar.png){#fig:network-sakhrit-1895-1899}
+
+::::
+:::: column
+
+![](/Users/Shared/BachUni/BachBibliothek/GitHub/slides/assets/sihafa/networks/network-source_sakhrit-period_1900-1904-n_person-e_issues-n-size_between-e-colour_label-layout_fr-label_ar.png){#fig:network-sakhrit-1900-1904}
+
+::::
+:::
+
+## Personen-Netzwerke
+
+::: columns
+:::: column
+
+![](/Users/Shared/BachUni/BachBibliothek/GitHub/slides/assets/sihafa/networks/network-source_sakhrit-period_1905-1909-n_person-e_issues-n-size_between-e-colour_label-layout_fr-label_ar.png){#fig:network-sakhrit-1905-1909}
+
+::::
+:::: column
+
+![](/Users/Shared/BachUni/BachBibliothek/GitHub/slides/assets/sihafa/networks/network-source_sakhrit-period_1910-1914-n_person-e_issues-n-size_between-e-colour_label-layout_fr-label_ar.png){#fig:network-sakhrit-1910-1914}
+
+::::
+:::
+
+
 # Fallstudie <br/>Netzwerk der erwähnten Periodika
 ## Periodika-Netzwerke
 
-- Frage: welche Periodika werden besonders viel rezepiert?
+- Frage: 
+    - was sind die wichtisten* Periodika in der globalen *Ideosphäre* der arabischen Presse?
+    - welche Periodika werden besonders viel rezepiert?
 - Wie: wir zählen sämtliche Erwähnungen von Periodika in allen Periodika (wirklich)
 - Zweck:
     + Erweiterung unseres Wissens über Periodika
@@ -278,7 +441,7 @@ Grafiken sind nicht ausreichend und potenziell irreführend
 
 ## Vorhandene Daten!
 
-- [Open Arabic Periodical Editions][openarabicpe_website]: Modellierter Volltext ([TEI XML](http://www.tei-c.org)), Normdaten ([TEI XML](http://www.tei-c.org))
+- [Open Arabic Periodical Editions][openarabicpe_website]: Modellierter Volltext (TEI/XML), Normdaten (TEI/XML)
 - [Project Jarāʾid][jaraid_website] (mit Adam Mestyan): bibliographische Metadaten für 3300+ Periodika ([MODS](http://www.loc.gov/standards/mods/), [RDF](https://en.wikipedia.org/wiki/Resource_Description_Framework), [BibTeX](http://www.bibtex.org/Format/))
 
 | Periodical                                                        | Place           | Dates[^tb1] | Vol.s   | No.s   | Words       | Articles | with author | Authors | DOI                                                              |
@@ -312,7 +475,7 @@ Table: Das verwendete "[Open Arabic Periodical Editions][openarabicpe_website]" 
 Aus ["al-Shaykh Ibrāhīm al-Yāzijī", *al-Muqtabas* 1(12), Jan. 1907](https://OpenArabicPE.github.io/journal_al-muqtabas/tei/oclc_4770057679-i_12.TEIP5.xml#div_15.d1e2443)
 
 ```xml
-<p xml:lang="ar">هبط مصر في شتاء <date when="1897">سنة <num value="1897">١٨٩٧</num></date> لإنشاء مجلة علمية وطبع معجم عربي كان عني بتأليفه منذ سنين ولكن خانته الأقدار فرأى ما كان يسمعه عن نهضة مصر العلمية مبالغاً فيه وأن <pb ed="shamela" n="n12-p50"/> سوق العلم والأدب كاسدة لا لإقبال عليها فأصدر أولاً <bibl subtype="journal" type="periodical">مجلة <title level="j" ref="oape:bibl:11 oclc:792754974">البيان</title></bibl> سنة بمعاونة <persName ref="oape:pers:2817">الدكتور زلزل</persName> ثم أصدر وحده <bibl subtype="journal" type="periodical">مجلة <title level="j" ref="oape:bibl:27 oclc:1034555409">الضياء</title></bibl> فدامت مطردة الصدور إلى صيف هذه السنة وقد شحنها من عرائس أفكاره وتحقيقاته اللغوية وأماليه الأدبية ما لو كتب بغير هذا اللسان لأعجب به أهله وكبروا مثل مقالات اللغة والعصر ولغة الجرائد وأغلاط العرب وأغلاط المولدين وطبع في العهد الأخير كتاب نجعة الرائد في اللغة ولم يوفق إلى طبع معجمه لأسباب أهمها قلة النصير والظهير.</p>
+<p xml:lang="ar">هبط مصر في شتاء <date when="1897">سنة <num value="1897">١٨٩٧</num></date> لإنشاء مجلة علمية وطبع معجم عربي كان عني بتأليفه منذ سنين ولكن خانته الأقدار فرأى ما كان يسمعه عن نهضة مصر العلمية مبالغاً فيه وأن <pb ed="shamela" n="n12-p50"/> سوق العلم والأدب كاسدة لا لإقبال عليها فأصدر أولاً <bibl subtype="journal" type="periodical">مجلة <title level="j" ref="wd:Q21605653">البيان</title></bibl> سنة بمعاونة <persName ref="wd:Q125160749">الدكتور زلزل</persName> ثم أصدر وحده <bibl subtype="journal" type="periodical">مجلة <title level="j" ref="wd:Q17521078">الضياء</title></bibl> فدامت مطردة الصدور إلى صيف هذه السنة وقد شحنها من عرائس أفكاره وتحقيقاته اللغوية وأماليه الأدبية ما لو كتب بغير هذا اللسان لأعجب به أهله وكبروا مثل مقالات اللغة والعصر ولغة الجرائد وأغلاط العرب وأغلاط المولدين وطبع في العهد الأخير كتاب نجعة الرائد في اللغة ولم يوفق إلى طبع معجمه لأسباب أهمها قلة النصير والظهير.</p>
 ```
 
 ::::
@@ -320,7 +483,7 @@ Aus ["al-Shaykh Ibrāhīm al-Yāzijī", *al-Muqtabas* 1(12), Jan. 1907](https://
 
 ### Normdaten
 
-Für die erwähnte Zeitschrift *al-Bayān* (oclc:792754974)
+Für die erwähnte Zeitschrift *al-Bayān* ([wd:Q21605653](http://www.wikidata.org/entity/Q21605653), auch als RDF über Wikidata)
 
 ```xml
 <biblStruct oape:frequency="monthly" subtype="journal" type="periodical">
@@ -328,21 +491,27 @@ Für die erwähnte Zeitschrift *al-Bayān* (oclc:792754974)
         <title level="j" xml:lang="ar">البيان</title>
         <title level="j" type="sub" xml:lang="ar">مجلة علمية أدبية طبية صناعية</title>
         <idno type="oape">11</idno>
-        <idno type="OCLC">792754974</idno>
+        <idno type="wd">Q21605653</idno>
         <editor> 
-            <persName ref="oape:pers:2808 viaf:64154472" xml:lang="ar"><forename>ابراهيم</forename> <surname><addName type="nisbah">اليازجي</addName></surname></persName> </editor>
+            <persName ref="wd:Q1399375" xml:lang="ar"><forename>ابراهيم</forename> <surname><addName type="nisbah">اليازجي</addName></surname></persName> </editor>
         <editor>
-            <persName ref="oape:pers:2817 viaf:57953733" xml:lang="ar"> <forename>بشارة</forename> <surname>زلزل</surname></persName> </editor>
+            <persName ref="wd:Q125160749" xml:lang="ar"> <forename>بشارة</forename> <surname>زلزل</surname></persName> </editor>
         <textLang mainLang="ar"/>
         <imprint>
             <date from="1897-03-01" to="1898"/>
-            <pubPlace><placeName ref="oape:place:226 geon:360630" xml:lang="ar">القاهرة</placeName></pubPlace>
+            <pubPlace><placeName ref="wd:Q85" xml:lang="ar">القاهرة</placeName></pubPlace>
         </imprint>
    </monogr>
 </biblStruct>
 ```
 
 ::::
+:::
+
+::: notes
+
+Ich habe alles seit 2024 auf Wikidata publiziert
+
 :::
 
 ## Vorhandene Daten
