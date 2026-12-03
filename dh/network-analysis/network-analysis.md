@@ -22,8 +22,6 @@ nocite: |
     @Grallert2024jaraidData; @Grallert2025JaraidWikidata; @Grallert2026Propaedeutik; @Grallert2026DataSakhrit
 ---
 
-# Der Netzwerkbegriff und arabische Zeitschriftenforschung <br/> -------> <br/>Historische Netzwerkanalyse als Zugang zu einer systematischen Periodikaforschung
-
 
 ## Plan
 
@@ -36,9 +34,10 @@ nocite: |
 :::: column
 
 1. Netzwerkanalyse
-2. Fallstudie: Rezeption anderer Periodika
-    - Set-up
-    - Ergebnisse
+2. Fallstudien: 
+    1. Einführung: Arabische Periodika
+    1. Personen-Netzwerke
+    1. Periodika-Netzwerke
 3. Schlußbemerkungen
 
 ::::
@@ -528,9 +527,8 @@ Rollende Zeitschnitte sind die bessere Analyseeinheit
 ::::
 :::
 
-
-## Personen-Netzwerke vor 1914
-### Knoten oder ganzes Netzwerk?
+# Methodlogische Fragen
+## Knoten oder ganzes Netzwerk?
 
 ::: columns
 :::: column
@@ -582,6 +580,19 @@ Table: Top 15 authors by four centrality metrics for the network of @tbl:sharikh
 ![Netzwerkmetriken, 1880--1914. Schwarz: Größe; rot: betweenness centrality; grün: degree (rollende 5 Jahre, alle Werte normalisiert)](/Users/Shared/BachUni/BachBibliothek/GitHub/slides/assets/sihafa/networks/metrics-source_sakhrit-period_1880-1914-r5y_nodes.png){#fig:metrics-r5y-nodes}
 
 ::::
+:::
+
+::: notes
+
+Tabelle
+
+- diese beruht auf den Werten für das Netzwerk von 1870--1914. Es erscheint mir inzwischen besser, die Netzwerke in rollende Fenster zu schneiden und dann diese wieder übereinander zu legen.
+- Ich weiß aber nicht, wie das geht!
+
+Metriken/Plots
+
+- Sollte nicht auch die Größe normalisiert werden, um Verhältnisse zwischen Größe und Metriken direkt zu sehen?
+
 :::
 
 # Fallstudie <br/>Netzwerk der erwähnten Periodika
