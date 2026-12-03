@@ -15,9 +15,11 @@ bibliography:
     - references.bib 
     - /Users/Shared/BachUni/research-projects/OpenArabicPE/assets/bibliography/openarabicpe.csl.json
     - /Users/Shared/BachUni/applications/applications.csl.json
-    
+reference-section-title: "Literatur"
 slide-level: 2
 license: https://creativecommons.org/licenses/by-sa/4.0/
+nocite: |
+    @Grallert2024jaraidData; @Grallert2025JaraidWikidata; @Grallert2026Propaedeutik; @Grallert2026DataSakhrit
 ---
 
 # Der Netzwerkbegriff und arabische Zeitschriftenforschung <br/> -------> <br/>Historische Netzwerkanalyse als Zugang zu einer systematischen Periodikaforschung
@@ -143,7 +145,29 @@ Statistische Analyse der Beziehungen (**Kanten**) zwischen Entitäten (**Knoten*
 
 ## Netzwerkanalyse
 
-![Gerichtetes Netzwerk aller in [*al-Muqtabas* 1(12), 1907](https://OpenArabicPE.github.io/journal_al-muqtabas/tei/oclc_4770057679-i_12.TEIP5.xml) erwähnter Periodika. Knoten: Größe = betweenness centrality; Farbe = weighted degree. Kanten: blau = erwähnt; pink = gleiche Sprache; grau = gleicher Publikationsort.](../../assets/OpenArabicPE/networks/al-muqtabas-v_1-i_12-n_periodicals-e_ref-lang-loc.png){#fig:network-muqtabas-1-12_3}
+::: columns
+:::: wide
+
+![Gerichtetes Netzwerk aller in [*al-Muqtabas* 1(12), 1907](https://OpenArabicPE.github.io/journal_al-muqtabas/tei/oclc_4770057679-i_12.TEIP5.xml) erwähnter Periodika.](../../assets/OpenArabicPE/networks/al-muqtabas-v_1-i_12-n_periodicals-e_ref-lang-loc.png){#fig:network-muqtabas-1-12_3}
+
+:::
+:::: narrow
+
+### Knoten
+
+- Größe: betweenness centrality
+- Farbe: weighted degree
+
+### Kanten
+
+- Farbe: Art der Verbindung
+    - blau = erwähnt
+    - pink = gleiche Sprache
+    - grau = gleicher Publikationsort.
+- Breite: Anzahl / Gewicht der Verbindung
+
+::::
+:::
 
 ## Netzwerkanalyse
 
@@ -192,7 +216,48 @@ Grafiken sind nicht ausreichend und potenziell irreführend
 ::::
 :::
 
+::: columns
+:::: wide
+
 ![Neu gegründete arabisch-sprachige Periodika, 1799--1929](../../assets/jaraid/map-periodicals_World_1855-1929_temp-dist-status-y_5.gif){#fig:map-jaraid}
+
+::::
+:::: narrow
+
+| rank |     place      | periodicals |
+|---:|:---|---:|
+|    1 | Cairo          |  1076 |
+|    2 | Beirut         |   316 |
+|    3 | Alexandria     |   203 |
+|    4 | Baghdad        |   170 |
+|    5 | Damascus       |   142 |
+|    6 | Tunis          |   125 |
+|    7 | Aleppo         |    70 |
+|    8 | Jerusalem      |    56 |
+|    8 | New York City  |    56 |
+|    9 | Paris          |    55 |
+|   10 | São Paulo      |    50 |
+|   11 | Istanbul       |    49 |
+|   12 | Buenos Aires   |    43 |
+|   13 | Tanta          |    37 |
+|   14 | Rio de Janeiro |    32 |
+|   15 | Algiers        |    30 |
+
+Table: The most important centres of the Arabic periodical press until 1930. Source: [SPARQL query][rq:locations_periodicals-lang_ar-grouped]. {#tbl:locations}
+
+<!-- 
+|   16 | Tripoli        |    26 |
+|   17 | Latakia        |    24 |
+|   18 | Mexico City    |    19 |
+|   19 | Haifa          |    18 |
+|   20 | Basra          |    17 |
+|   21 | Homs           |    16 |
+|   21 | Jaffa          |    16 |
+|   21 | London         |    16 |
+ -->
+
+::::
+:::
 
 ## Arabische Periodika
 
@@ -238,21 +303,34 @@ Grafiken sind nicht ausreichend und potenziell irreführend
 
 ### Normdatensätze
 
-- [Project Jarāʾid][jaraid_website] (mit Adam Mestyan): bibliographische Metadaten für 3300+ arabische Periodika ([MODS](http://www.loc.gov/standards/mods/), [RDF](https://en.wikipedia.org/wiki/Resource_Description_Framework), [BibTeX](http://www.bibtex.org/Format/)). Seit 2024 ist alles auf Wikidata publiziert [@Grallert2024jaraidData; @Grallert2025JaraidWikidata; @Grallert2026Propaedeutik]
+- [Project Jarāʾid][jaraid_website] (mit Adam Mestyan): bibliographische Metadaten für 3300+ arabische Periodika ([MODS], [RDF], [BibTeX]). Seit 2024 ist alles auf Wikidata publiziert. Datensatz: [10.5281/zenodo.14875615](https://doi.org/10.5281/zenodo.14875615) <!-- [@Grallert2024jaraidData; @Grallert2025JaraidWikidata; @Grallert2026Propaedeutik] -->
+- Zirikli's *al-Aʿlām*
+    - Als Teil von [Bibliotheca Arabica][khizana] Online
 
 ::::
 :::: column
 
-### Metdaten
+### Metadaten
 
-- [Open Arabic Periodical Editions][openarabicpe_website]: Modellierter Volltext (TEI XML), Metadaten (TEI XML)
-- [*arshīf al-shārikh*](https://sharekh.archive.org): Metadaten für 300k+ Artikel aus mehr als 300 Periodika, 1870s bis 2023. Datensatz: @Grallert2026DataSakhrit
+- [Open Arabic Periodical Editions][openarabicpe_website]: Modellierter Volltext (TEI/XML), Metadaten (TEI/XML)
+- [*arshīf al-shārikh*](https://sharekh.archive.org): Metadaten für 300k+ Artikel aus mehr als 300 Periodika, 1870s bis 2023. Datensatz: [10.5281/zenodo.24108866](https://doi.org/10.5281/zenodo.24108866) <!-- @Grallert2026DataSakhrit -->
 
 ::::
 :::
 
+::: notes
+ 
+Khizana:
+
+- PID for all entries
+- no API for automated queries
+
+:::
+
 ## Vorhandene Daten
 ### *arshīf al-shārikh*
+
+Periodika
 
 ```csv
 "journal.id","id.wd","journal.title","type","colour","onset","onset.collection","terminus","terminus.collection","editor","place","place.id.wd","issues","articles","authors","articles.na","articles.na.1"
@@ -260,10 +338,14 @@ Grafiken sind nicht ausreichend und potenziell irreführend
 "j158","Q141431779","آفاق","journal","#BA652D",1963,"1963-10-01","2014","2014-01-01","محمد الأشعري","المغرب","Q1028",36,1235,595,61,0.04939271255060729
 ```
 
+Ausgaben
+
 ```csv
 issue.id,issue.no,journal.id,date.publication.iso,articles,pages.min
 i14513,2,j143,1971-03-01,9,189
 ```
+
+Artikel
 
 ```csv
 article.id,article.title,author.id,page.from,issue.id
@@ -277,6 +359,8 @@ a324673,السلاح النووي وأثرها في الشرق الأوسط,p421
 a324674,توطن صناعة تكرير البترول في العراق,p46140,171,i14513
 a324675,أعلام الصوفية في خراسان في القرنين الثاني والثالث الهجري,p53740,193,i14513
 ```
+
+Autor_innen
 
 ```csv
 "author.id","id.wd","person.id","author.name","colour","type","journals","issues","articles","onset","terminus"
@@ -344,36 +428,161 @@ Die Beziehungen zwischen Autor_innen, Periodikatiteln und Ausgaben müssen auf e
 ::::
 :::
 
-## Personen-Netzwerke
+## Personen-Netzwerk vor 1914
+### Unser Korpus
+
+| journal                                                   | QID         | onset  | terminus  | issues  | articles  | authors  | articles.na.1    |
+| :----------------                                         | :---------- | -----: | --------: | ------: | --------: | -------: | -------------:   |
+| [روضة المدارس]{lang="ar" custom-style="ArabicScript"}     | Q13141732   | 1870   | 1873      | 69      | 567       | 135      | 0.0776           |
+| [المقتطف]{lang="ar" custom-style="ArabicScript"}          | Q6033538    | 1876   | 1914      | 439     | 7194      | 614      | 0.7655           |
+| [النظارات المصرية]{lang="ar" custom-style="ArabicScript"} | Q124973460  | 1879   | 1880      | 10      | 30        | 3        | [0.9000]{.red}           |
+| [التنكيت والتبكيت]{lang="ar" custom-style="ArabicScript"} | Q124970777  | 1881   | 1881      | 19      | 224       | 8        | [0.9286]{.red}           |
+| [الأستاذ]{lang="ar" custom-style="ArabicScript"}          | Q107281099  | 1892   | 1893      | 42      | 184       | 11       | [0.0000]{.green} |
+| [الهلال]{lang="ar" custom-style="ArabicScript"}           | Q15856582   | 1892   | 1914      | 355     | 2276      | 221      | 0.7496           |
+| [الأرغول]{lang="ar" custom-style="ArabicScript"}          | Q109973635  | 1894   | 1895      | 22      | 138       | 32       | 0.6884           |
+| [المتحف]{lang="ar" custom-style="ArabicScript"}           | Q109498976  | 1894   | 1894      | 34      | 155       | 6        | 0.8516           |
+| [الأجيال]{lang="ar" custom-style="ArabicScript"}          | Q124970357  | 1897   | 1898      | 47      | 295       | 24       | 0.6814           |
+| [البيان]{lang="ar" custom-style="ArabicScript"}           | Q21605653   | 1897   | 1898      | 18      | 155       | 16       | [0.0000]{.green} |
+| [الضياء]{lang="ar" custom-style="ArabicScript"}           | Q17521078   | 1898   | 1906      | 158     | 1309      | 63       | 0.7853           |
+| [المشرق]{lang="ar" custom-style="ArabicScript"}           | Q204155     | 1898   | 1914      | 320     | 3162      | 385      | 0.2521           |
+| [المنار]{lang="ar" custom-style="ArabicScript"}           | Q4702794    | 1898   | 1914      | 357     | 2491      | 177      | 0.8266           |
+| [الجامعة]{lang="ar" custom-style="ArabicScript"}          | Q4702597    | 1899   | 1910      | 86      | 906       | 67       | 0.8444           |
+| [المنصف]{lang="ar" custom-style="ArabicScript"}           | Q124972974  | 1899   | 1903      | 19      | 56        | 5        | 0.4464           |
+| [المفتاح]{lang="ar" custom-style="ArabicScript"}          | Q124972809  | 1900   | 1903      | 47      | 464       | 105      | 0.5647           |
+| [المحيط]{lang="ar" custom-style="ArabicScript"}           | Q124972497  | 1905   | 1905      | 1       | 15        | 7        | 0.6000           |
+| [المقتبس]{lang="ar" custom-style="ArabicScript"}          | Q12193626   | 1906   | 1913      | 95      | 1743      | 144      | 0.8302           |
+| [العرفان]{lang="ar" custom-style="ArabicScript"}          | Q12238943   | 1909   | 1914      | 60      | 725       | 125      | 0.4276           |
+| [الزهور]{lang="ar" custom-style="ArabicScript"}           | Q22018602   | 1910   | 1913      | 39      | 578       | 180      | 0.2232           |
+| [لغة العرب]{lang="ar" custom-style="ArabicScript"}        | Q12237314   | 1911   | 1914      | 36      | 459       | 70       | 0.5468           |
+| [رعمسيس]{lang="ar" custom-style="ArabicScript"}           | Q124974647  | 1914   | 1914      | 5       | 164       | 26       | 0.6220           |
+
+Table: Summary of bibliographic metadata from [ارشيف الشارخ]{lang="ar" custom-style="ArabicScript"} with 1914 as the cut-off date {#tbl:sharikh-corpus-1914}
+
+
+::: notes
+
+- biased towards Kairo and Alexandria
+- ratio of anonymous authorship
+    - background
+        - reality?
+        - data collection?
+    - consequences
+        - will impact network analysis
+        - Given an equal number of articles, journals with a lower ratio of anonymous articles will feature more prominently then those with a higher ratio.
+
+:::
+
+## Personen-Netzwerk vor 1914
+
+
+
+![core network of authors connected by issues, 1870--1914, showing the 100 highest ranking nodes across multiple centrality measures](/Users/Shared/BachUni/BachBibliothek/GitHub/slides/assets/sihafa/networks/network-source_sakhrit-period_1870-1914-n_person-e_issues-core_100-n-size_between-e-colour_label-layout_fr-label_ar.png){#fig:sakhrit-authors-issues-1914}
+
+[Interesant .... aber auch ein Spaghettimonster]{.keyphrase .c_right}
+
+::: notes
+
+[@Fig:sakhrit-authors-issues-1914] shows that authors form multiple clusters and that these clusters strongly correlate with individual publications (indicated by the colour of edges connecting the nodes). The main split occurs between the densely connected cluster around Louis Cheikho, formed by issues of {++"his" journal ++}
+[المشرق]{lang="ar" custom-style="ArabicScript"}
+ ([*al-Mashriq*]{.Transcription custom-style="Transcription"}, [Q204155](http://www.wikidata.org/entity/Q204155)) and the rest. The second main cluster shows multiple sub-clusters around the journals of 
+[العرفان]{lang="ar" custom-style="ArabicScript"}
+ ([*al-ʿIrfān*]{.Transcription custom-style="Transcription"}, [Q12238943](http://www.wikidata.org/entity/Q12238943)), 
+[الزهور]{lang="ar" custom-style="ArabicScript"}
+ ([*al-Zuhūr*]{.Transcription custom-style="Transcription"}, [Q22018602](http://www.wikidata.org/entity/Q22018602)), and 
+[المقتطف]{lang="ar" custom-style="ArabicScript"}
+ ([*al-Muqtaṭaf*]{.Transcription custom-style="Transcription"}, [Q6033538](http://www.wikidata.org/entity/Q6033538)), with a relatively low overlap in author populations.
+
+:::
+
+## Personen-Netzwerke vor 1914
+
+Rollende Zeitschnitte sind die bessere Analyseeinheit
 
 ::: columns
 :::: column
 
-![](/Users/Shared/BachUni/BachBibliothek/GitHub/slides/assets/sihafa/networks/network-source_sakhrit-period_1895-1899-n_person-e_issues-n-size_between-e-colour_label-layout_fr-label_ar.png){#fig:network-sakhrit-1895-1899}
+![Netzwerk der Autor_innen, 1895--99](/Users/Shared/BachUni/BachBibliothek/GitHub/slides/assets/sihafa/networks/network-source_sakhrit-period_1895-1899-n_person-e_issues-n-size_between-e-colour_label-layout_fr-label_ar.png){#fig:network-sakhrit-1895-1899}
 
 ::::
 :::: column
 
-![](/Users/Shared/BachUni/BachBibliothek/GitHub/slides/assets/sihafa/networks/network-source_sakhrit-period_1900-1904-n_person-e_issues-n-size_between-e-colour_label-layout_fr-label_ar.png){#fig:network-sakhrit-1900-1904}
+![Netzwerk der Autor_innen, 1900--04](/Users/Shared/BachUni/BachBibliothek/GitHub/slides/assets/sihafa/networks/network-source_sakhrit-period_1900-1904-n_person-e_issues-n-size_between-e-colour_label-layout_fr-label_ar.png){#fig:network-sakhrit-1900-1904}
 
 ::::
 :::
 
-## Personen-Netzwerke
+## Personen-Netzwerke vor 1914
+
+*al-Muqtabas* als verbindendes Element
 
 ::: columns
 :::: column
 
-![](/Users/Shared/BachUni/BachBibliothek/GitHub/slides/assets/sihafa/networks/network-source_sakhrit-period_1905-1909-n_person-e_issues-n-size_between-e-colour_label-layout_fr-label_ar.png){#fig:network-sakhrit-1905-1909}
+![Netzwerk der Autor_innen, 1905--09](/Users/Shared/BachUni/BachBibliothek/GitHub/slides/assets/sihafa/networks/network-source_sakhrit-period_1905-1909-n_person-e_issues-n-size_between-e-colour_label-layout_fr-label_ar.png){#fig:network-sakhrit-1905-1909}
 
 ::::
 :::: column
 
-![](/Users/Shared/BachUni/BachBibliothek/GitHub/slides/assets/sihafa/networks/network-source_sakhrit-period_1910-1914-n_person-e_issues-n-size_between-e-colour_label-layout_fr-label_ar.png){#fig:network-sakhrit-1910-1914}
+![Netzwerk der Autor_innen, 1910--14](/Users/Shared/BachUni/BachBibliothek/GitHub/slides/assets/sihafa/networks/network-source_sakhrit-period_1910-1914-n_person-e_issues-n-size_between-e-colour_label-layout_fr-label_ar.png){#fig:network-sakhrit-1910-1914}
 
 ::::
 :::
 
+
+## Personen-Netzwerke vor 1914
+### Knoten oder ganzes Netzwerk?
+
+::: columns
+:::: column
+
+| name                                 | id.wd      | cbr  | cb1     | cdr  | cd1     |
+| :----------------------              | :--------- | ---: | ---:    | ---: | ---:    |
+| [عيسى إسكندر المعلوف ]{lang="ar"}    | Q12228901  | 1    | 1.00000 | 5    | 0.27762 |
+| [لويس شيخو ]{lang="ar"}              | Q1871590   | 2    | 0.96014 | 1    | 1.00000 |
+| [حافظ إبراهيم ]{lang="ar"}           | Q2993475   | 3    | 0.95577 | 19   | 0.13128 |
+| [شبلي شميل ]{lang="ar"}              | Q12218372  | 4    | 0.82280 | 22   | 0.11621 |
+| [إسماعيل صبري ]{lang="ar"}           | Q10973271  | 5    | 0.73974 | 15   | 0.14347 |
+| [محمد رضا الشبيبي ]{lang="ar"}       | Q4119281   | 6    | 0.69833 | 7    | 0.19010 |
+| [نقولا حداد ]{lang="ar"}             | Q12248865  | 7    | 0.67597 | 47   | 0.07604 |
+| [جرجي زيدان ]{lang="ar"}             | Q1262212   | 8    | 0.66752 | 14   | 0.14562 |
+| [سعيد الشرتوني ]{lang="ar"}          | Q12216082  | 9    | 0.50165 | 10   | 0.15423 |
+| [شكيب أرسلان ]{lang="ar"}            | Q2474371   | 10   | 0.48270 | 23   | 0.10904 |
+| [عبد الله فكري ]{lang="ar"}          | NA         | 11   | 0.40259 | 46   | 0.07676 |
+| [محمد عبده ]{lang="ar"}              | Q311826    | 12   | 0.39263 | 52   | 0.07245 |
+| [جبر ضومط ]{lang="ar"}               | Q29512504  | 13   | 0.38531 | 33   | 0.09541 |
+| [أحمد محرم ]{lang="ar"}              | Q11016588  | 14   | 0.38473 | 93   | 0.03443 |
+| [مصطفى صادق الرافعي ]{lang="ar"}     | Q403489    | 15   | 0.36497 | 39   | 0.08680 |
+| [علي مبارك ]{lang="ar"}              | NA         | 18   | 0.32148 | 9    | 0.15782 |
+| [أنستاس الكرملي ]{lang="ar"}         | Q4751824   | 20   | 0.29732 | 4    | 0.49354 |
+| [هنري لامنس اليسوعي ]{lang="ar"}     | Q1567527   | 21   | 0.27505 | 3    | 0.60689 |
+| [ل. ش]{lang="ar"}                    | Q1871590   | 26   | 0.20359 | 2    | 0.70660 |
+| [ولي الدين يكن ]{lang="ar"}          | Q12251242  | 33   | 0.17121 | 11   | 0.15208 |
+| [سليمان ظاهر ]{lang="ar"}            | Q12216715  | 36   | 0.15551 | 13   | 0.14706 |
+| [أمين المعلوف ]{lang="ar"}           | Q2843357   | 38   | 0.14277 | 12   | 0.14993 |
+| [حاصد ]{lang="ar"}                   | NA         | 51   | 0.12155 | 7    | 0.19010 |
+| [لويس معلوف اليسوعي ]{lang="ar"}     | Q12237709  | 55   | 0.10762 | 27   | 0.10473 |
+| [سبستيان رنزفال اليسوعي ]{lang="ar"} | NA         | 69   | 0.09071 | 11   | 0.15208 |
+| [أنطون رباط اليسوعي ]{lang="ar"}     | NA         | 76   | 0.08135 | 8    | 0.17504 |
+| [إميل ريغو اليسوعي ]{lang="ar"}      | NA         | 141  | 0.04315 | 6    | 0.21019 |
+| [موريس كولنجت ]{lang="ar"}           | NA         | 175  | 0.03360 | 21   | 0.12123 |
+| [عبد الله ميخائيل رعد ]{lang="ar"}   | NA         | 182  | 0.03217 | 17   | 0.14060 |
+| [صالح بن يحيى ]{lang="ar"}           | NA         | 195  | 0.03012 | 16   | 0.14204 |
+| [إبراهيم حرفوش ]{lang="ar"}          | NA         | 234  | 0.02180 | 18   | 0.13558 |
+| [لويس جلابرت اليسوعي ]{lang="ar"}    | Q20851372  | 262  | 0.01648 | 24   | 0.10689 |
+| [س. ت. اليسوعي ]{lang="ar"}          | NA         | 268  | 0.01591 | 33   | 0.09541 |
+| [بطرس دي فراجيل اليسوعي ]{lang="ar"} | NA         | 406  | 0.00529 | 29   | 0.10043 |
+
+Table: Top 15 authors by four centrality metrics for the network of @tbl:sharikh-corpus-1914 (cbr: ranked betweenness centrality, cb1: normalised betweenness centrality, cdr: ranked degree, cd1: normalised degree) {#tbl:sakhrit-authors-issues-1914}
+
+::::
+:::: column
+
+![Netzwerkmetriken, 1880--1914. Schwarz: Größe; orange: Durchmesser; gelb: durchschnittlicher Abstand; blue: Dichte; violett: clustering coefficient (rollende 5 Jahre, alle Werte normalisiert)](/Users/Shared/BachUni/BachBibliothek/GitHub/slides/assets/sihafa/networks/metrics-source_sakhrit-period_1880-1914-r5y_network.png){#fig:metrics-r5y-network}
+
+![Netzwerkmetriken, 1880--1914. Schwarz: Größe; rot: betweenness centrality; grün: degree (rollende 5 Jahre, alle Werte normalisiert)](/Users/Shared/BachUni/BachBibliothek/GitHub/slides/assets/sihafa/networks/metrics-source_sakhrit-period_1880-1914-r5y_nodes.png){#fig:metrics-r5y-nodes}
+
+::::
+:::
 
 # Fallstudie <br/>Netzwerk der erwähnten Periodika
 ## Periodika-Netzwerke
@@ -442,7 +651,7 @@ Die Beziehungen zwischen Autor_innen, Periodikatiteln und Ausgaben müssen auf e
 ## Vorhandene Daten!
 
 - [Open Arabic Periodical Editions][openarabicpe_website]: Modellierter Volltext (TEI/XML), Normdaten (TEI/XML)
-- [Project Jarāʾid][jaraid_website] (mit Adam Mestyan): bibliographische Metadaten für 3300+ Periodika ([MODS](http://www.loc.gov/standards/mods/), [RDF](https://en.wikipedia.org/wiki/Resource_Description_Framework), [BibTeX](http://www.bibtex.org/Format/))
+- [Project Jarāʾid][jaraid_website] (mit Adam Mestyan): bibliographische Metadaten für 3300+ Periodika ([MODS], [RDF], [BibTeX])
 
 | Periodical                                                        | Place           | Dates[^tb1] | Vol.s   | No.s   | Words       | Articles | with author | Authors | DOI                                                              |
 | -------------------------------                                   | ---------       | --------    | ------: | ----:  | ----:       | ------:  | ------:     | ------: | --------------                                                   |
@@ -784,12 +993,16 @@ What I actually do
 - Beiträger_innen zu [OpenArabicPE][openarabicpe_website]: Jasper Bernhofer, Dimitar Dragnev, Patrick Funk, Talha Güzel, Hans Magne Jaatun, Daniel, Kolland, Jakob Koppermann, Xaver Kretzschmar, Daniel Lloyd, Klara Mayer, Tobias Sick, Manzi Tanna-Händel, and Layla Youssef
 - Beiträger_innen zu [Project Jarāʾid][jaraid_website]: Hala Auji, Philippe Chevrant, Marina Demetriadou, Lamia Eid, Stacy Fahrenthold, Ulrike Freitag, Till Grallert, Rana Issa, Nicole Khayat, Peter Magierski, Leyla von Mende, Adam Mestyan, Christian Meier, Daniel Newman, Geoffrey Roper, Sinai Rusinek, Philip Sadgrove, Ola Seif, and Rogier Visser
 - Links:
-    + Folien: [https://tinyurl.com/2023-grallert-network](https://tillgrallert.github.io/slides/dh/network-analysis/index.html)
+    + Folien: <https://tillgrallert.github.io/slides/dh/network-analysis/index.html>
     + Projektblog: <https://openarabicpe.github.io>
-    + Papers: <http://digitalhumanities.org/dhq/vol/16/2/000593/000593.html>, <https://doi.org/10/gkhrjr>
     + Mastodon: \@[tillgrallert@digitalcourage.social](https://digitalcourage.social/@tillgrallert)
-    + Email: <till.grallert@fu-berlin.de>, <till.grallert@hu-berlin.de>
+    + Email: <till.grallert@hu-berlin.de>
 - Lizenz: Folien und Plots sind unter [CC BY-SA 4.0](http://creativecommons.org/licenses/by-sa/4.0/) lizensiert
+
+## Literatur
+
+::: {#refs}
+:::
 
 # Weitere Netzwerke
 ## Autor_innenzeilen
@@ -814,6 +1027,14 @@ What I actually do
 
 ![Orte in Autor_innenzeilen, *al-Muqtabas*](../../assets/OpenArabicPE/maps/map-oclc_4770057679-bylines-all-source-na_mapped.png){#fig:map-bylines-muqtabas}
 
+<!-- links -->
 
 [openarabicpe_website]: https://openarabicpe.github.io
 [jaraid_website]: https://projectjaraid.github.io
+[BibTeX]: http://www.bibtex.org/Format/
+[khizana]: https://khizana.saw-leipzig.de "Bibliotheca Arabica | Bio-bibliographischer Katalog der arabischen Manuskripttradition. Langzeitprojekt der Sächsischen Akademie der Wissenschaften"
+[MODS]: http://www.loc.gov/standards/mods/
+[RDF]: https://en.wikipedia.org/wiki/Resource_Description_Framework
+[TEI/XML]: 
+
+[rq:locations_periodicals-lang_ar-grouped]: https://query.wikidata.org/embed.html#%23title%3AThe%20most%20important%20centres%20of%20the%20Arabic%20periodical%20press%20before%201930%0A%23defaultView%3ATable%7B%22hide%22%3A%5B%22%3Fcoords%22%5D%7D%0APREFIX%20medium%3A%20%3Chttp%3A%2F%2Fwww.wikidata.org%2Fentity%2FQ1002697%3E%20SELECT%20DISTINCT%0A%20%3FpubPlaceLabel%20%28COUNT%20%28DISTINCT%20%3Fperiodical%29%20as%20%3Fcount%29%0AWITH%20%7B%0A%20SELECT%20DISTINCT%0A%20%3Fperiodical%20%3FdateOnset%0A%20WHERE%20%7B%0A%20hint%3ASubQuery%20hint%3ArunOnce%20true%20.%20VALUES%20%3FdateOfInterest%20%7B%221930-01-01%22%5E%5Exsd%3AdateTime%20%7D.%20VALUES%20%3Flang%20%7B%20wd%3AQ13955%20%7D.%0A%20%3Fperiodical%20wdt%3AP31%2Fwdt%3AP279%2A%20medium%3A%20%3B%20%28wdt%3AP571%20%7C%20wdt%3AP580%29%20%3FdateOnset%20.%0A%20%3Fperiodical%20wdt%3AP407%2Fwdt%3AP279%2A%20%3Flang%20.%20FILTER%28%3FdateOnset%20%3C%20%3FdateOfInterest%29%20.%20%7D%0A%20ORDER%20BY%20%3FdateOnset%0A%20LIMIT%204000%0A%7D%20as%20%25periodicals%0AWHERE%20%7B%0A%20INCLUDE%20%25periodicals%0A%20%3Fperiodical%20%28wdt%3AP291%7Cwdt%3AP159%7Cwdt%3AP276%20%29%20%3FpubPlace%20.%0A%20SERVICE%20wikibase%3Alabel%20%7B%0A%20bd%3AserviceParam%20wikibase%3Alanguage%20%22%5BAUTO_LANGUAGE%5D%2Cmul%2Car%2Cen%2Cfr%2Cde%22.%0A%20%3FpubPlace%20rdfs%3Alabel%20%3FpubPlaceLabel%20.%0A%20%7D%0A%7D%0AGROUP%20BY%20%3FpubPlace%20%3FpubPlaceLabel%0AHAVING%28%3Fcount%20%3E%2015%29%20ORDER%20BY%20DESC%28%3Fcount%29%20%3FpubPlaceLabel
